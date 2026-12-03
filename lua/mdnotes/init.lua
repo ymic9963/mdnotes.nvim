@@ -1317,4 +1317,10 @@ function M.mdn_picker(items, on_end, ui_opts)
     end
 end
 
+---Remove any < or > from destination
+---@param text string
+function M.remove_pointy_brackets(text)
+    return text:gsub("[<>]?", "")
+end
+
 return M

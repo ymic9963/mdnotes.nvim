@@ -568,4 +568,9 @@ T['get_fragment_from_destination()'] = function()
     eq(ret, "section-2")
 end
 
+T['remove_pointy_brackets()'] = function()
+    local ret = child.lua([[return Mdn.remove_pointy_brackets("<test>")]])
+    eq(ret, "test")
+end
+
 return T

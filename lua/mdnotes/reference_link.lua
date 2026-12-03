@@ -22,7 +22,7 @@ M.buf_reference_link_definitions = {}
 ---@field label string Reference link label
 
 ---Get the reference link data such as the link text, link label, and the start and end columns
----@param opts {reference_link: string?, keep_pointy_brackets: boolean?, location: MdnInLineLocation?}?
+---@param opts {reference_link: string?, location: MdnInLineLocation?}?
 ---@return MdnReferenceLinkData?
 function M.parse(opts)
     if mdn.config.parser == "patterns" then
@@ -33,17 +33,15 @@ function M.parse(opts)
 end
 
 ---Get the reference link data such as the link text, link label, and the start and end columns using Lua patterns
----@param opts {reference_link: string?, keep_pointy_brackets: boolean?, location: MdnInLineLocation?}?
+---@param opts {reference_link: string?, location: MdnInLineLocation?}?
 ---@return MdnReferenceLinkData?
 function M.parse_re(opts)
     vim.validate("opts", opts, "table", true)
     opts = opts or {}
 
     local reference_link = opts.reference_link
-    local keep_pointy_brackets = opts.keep_pointy_brackets ~= false
 
     vim.validate("reference_link", reference_link, "string", true)
-    vim.validate("keep_pointy_brackets", keep_pointy_brackets, "boolean")
 
     local txtdata = {}
 
@@ -67,14 +65,13 @@ function M.parse_re(opts)
 end
 
 ---Get the reference link data such as the link text, link label, and the start and end columns using treesitter
----@param opts {reference_link: string?, keep_pointy_brackets: boolean?, location: MdnInLineLocation?}?
+---@param opts {reference_link: string?, location: MdnInLineLocation?}?
 ---@return MdnReferenceLinkData?
 function M.parse_ts(opts)
     vim.validate("opts", opts, "table", true)
     opts = opts or {}
 
     local reference_link = opts.reference_link
-    local keep_pointy_brackets = opts.keep_pointy_brackets ~= false
     local locopts = opts.location or {}
     local buf = locopts.buf or vim.api.nvim_get_current_buf()
     local lnum = locopts.lnum or vim.fn.line('.')
@@ -83,7 +80,6 @@ function M.parse_ts(opts)
     local cur_col = locopts.cur_col or math.floor((col_start + col_end) / 2)
 
     vim.validate("inline_link", reference_link, "string", true)
-    vim.validate("keep_pointy_brackets", keep_pointy_brackets, "boolean")
 
     local node, source
     if opts.location ~= nil or reference_link == nil then
@@ -277,22 +273,35 @@ end
 ---Get the reference link definition object
 ---@param label string Label to get definition for
 ---@param buf integer?
+---@param opts {keep_pointy_brackets: boolean?}?
 ---@return MdnReferenceLinkDefinition?
-function M.get_rl_definition(label, buf)
+function M.get_rl_definition(label, buf, opts)
     vim.validate("label", label, "string")
     vim.validate("buf", buf, "number", true)
     buf = buf or vim.api.nvim_get_current_buf()
+
+    vim.validate("opts", opts, "table", true)
+    opts = opts or {}
+
+    local keep_pointy_brackets = opts.keep_pointy_brackets ~= false
 
     local buf_rl_def = M.buf_reference_link_definitions[buf]
     if buf_rl_def == nil then
         return
     end
 
+    local rl = {}
     for _, v in pairs(buf_rl_def) do
         if v.label == label then
-            return v
+            rl = vim.deepcopy(v, true)
         end
     end
+
+    if keep_pointy_brackets == false then
+        rl.destination = mdn.remove_pointy_brackets(rl.destination)
+    end
+
+    return rl
 end
 
 ---Go to reference link definition
@@ -618,9 +627,9 @@ function M.open(opts)
 
     -- Overwrite if location is given
     if reference_link == nil then
-        rldata = M.parse({ keep_pointy_brackets = false, location = opts.location })
+        rldata = M.parse({ location = opts.location })
     else
-        rldata = M.parse({ reference_link = reference_link, keep_pointy_brackets = false })
+        rldata = M.parse({ reference_link = reference_link })
     end
 
     if rldata == nil and picker == true then
@@ -635,7 +644,7 @@ function M.open(opts)
         return "not ref link found"
     end
 
-    local rldef = M.get_rl_definition(rldata.label, rldata.buf)
+    local rldef = M.get_rl_definition(rldata.label, rldata.buf, {keep_pointy_brackets = false})
     if rldef == nil then
         if silent == false and mdn.default_ui_select == vim.ui.select then
             vim.notify("Mdn: No definition found for label '" .. rldata.label .. "'. If you can confirm it exists, try writing the buf or parse definitions manually with ':Mdn reference_link populate_buf_reference_link_definitions'", vim.log.levels.ERROR)

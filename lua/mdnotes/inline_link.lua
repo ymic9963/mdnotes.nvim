@@ -53,9 +53,8 @@ function M.parse_re(opts)
         destination = destination:sub(1, #destination - #title - 3) -- 2 quotes and 1 space
     end
 
-    -- Remove any < or > from destination
     if keep_pointy_brackets == false then
-        destination = destination:gsub("[<>]?", "")
+        destination = mdn.remove_pointy_brackets(destination)
     end
 
     local img_char = ""

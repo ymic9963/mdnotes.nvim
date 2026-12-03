@@ -1209,6 +1209,16 @@ mdn_picker({items}, {on_end}, {ui_opts})		*mdnotes.mdn_picker()*
     • {on_end}  (`fun(sel_obj): any`) Callback function for when the coroutine finishes
     • {ui_opts}  (`vim.ui.select.Opts`) |vim.ui.select.Opts|
 
+remove_pointy_brackets({text})				*mdnotes.remove_pointy_brackets()*
+
+    Remove the `<` and `>` brackets from {text}
+
+    Parameters: ~
+    • {text}  (`string`)
+
+    Return: ~
+    • (`string`)
+
 assets.get_assets_folder_name()				*mdnotes.assets.get_assets_folder_name()*
 
     Resolve the assets path from |mdnotes-assets_path|.
@@ -2191,8 +2201,6 @@ reference_link.parse({opts})		 		*mdnotes.reference_link.parse()*
     • {opts}  (`table?`) Optional parameters:
               • {reference_link} (`string?`)
 		specify a reference link to parse
-              • {keep_pointy_brackets} (`boolean?`, default `true`)
-		whether to keep `<` and `>` surrounding a destination with spaces
               • {location} (`MdnInLineLocation?`, defaults to current location)
 		specify location of reference link to parse
 	
@@ -2255,6 +2263,9 @@ reference_link.get_rl_definition({label}, {buf})	*mdnotes.reference_link.get_rl_
     Parameters: ~
     • {buf} (`integer?`, defaults to current buffer)
     • {label} (`string`) Label to get definition for
+    • {opts}  (`table?`) Optional parameters:
+              • {keep_pointy_brackets} (`boolean?`, default `true`)
+		whether to keep `<` and `>` surrounding a destination with spaces
 
     Return: ~
     • (`MdnReferenceLinkDefinition`) 
