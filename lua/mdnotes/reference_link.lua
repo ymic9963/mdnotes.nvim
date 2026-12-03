@@ -290,12 +290,14 @@ function M.get_rl_definition(label, buf, opts)
         return
     end
 
-    local rl = {}
+    local rl
     for _, v in pairs(buf_rl_def) do
         if v.label == label then
             rl = vim.deepcopy(v, true)
         end
     end
+
+    if rl == nil then return nil end
 
     if keep_pointy_brackets == false then
         rl.destination = mdn.remove_pointy_brackets(rl.destination)
