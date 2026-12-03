@@ -396,6 +396,9 @@ function M.update_definition(opts)
     if new_label == nil then
         if skip_input == false then
             vim.ui.input({prompt = "Update label: ", default = rldef.label }, function(input) new_label = input end)
+            if new_label == nil then
+                new_label = rldef.label
+            end
         else
             new_label = rldef.label
         end
@@ -404,6 +407,9 @@ function M.update_definition(opts)
     if new_destination == nil then
         if skip_input == false then
             vim.ui.input({prompt = "Update destination: ", default = rldef.destination }, function(input) new_destination = input end)
+            if new_destination == nil then
+                new_destination = rldef.destination
+            end
         else
             new_destination = rldef.destination
         end
