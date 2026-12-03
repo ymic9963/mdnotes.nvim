@@ -499,7 +499,7 @@ end
 function M.get_rl_from_obj(rldata)
     vim.validate("rldata", rldata, "table", true)
     if rldata == nil then return "" end
-    if rldata.text == rldata.label then
+    if rldata.text:lower() == rldata.label then
         return '[' .. rldata.text .. '][]'
     else
         return '[' .. rldata.text .. '][' .. rldata.label .. ']'
