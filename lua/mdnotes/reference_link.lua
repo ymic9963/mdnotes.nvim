@@ -150,9 +150,9 @@ function M.get_buf_reference_link_definitions_re(opts)
         local label, destination = line:match(patterns.reference_link_definition)
         if label and destination then
             if only_labels == false then
-                table.insert(reference_links, {label = string.lower(label), destination = destination, lnum = lnum})
+                table.insert(reference_links, {label = label, destination = destination, lnum = lnum})
             else
-                table.insert(reference_links, string.lower(label))
+                table.insert(reference_links, label)
             end
         end
     end
@@ -189,7 +189,7 @@ function M.get_buf_reference_link_definitions_ts(opts)
                 processed_node.cur_col = nil
                 table.insert(reference_links, processed_node)
             else
-                table.insert(reference_links, string.lower(processed_node.label))
+                table.insert(reference_links, processed_node.label)
             end
         end
 
@@ -289,7 +289,7 @@ function M.get_rl_definition(label, buf)
     end
 
     for _, v in pairs(buf_rl_def) do
-        if v.label == string.lower(label) then
+        if v.label == label then
             return v
         end
     end

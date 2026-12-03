@@ -363,7 +363,7 @@ local function get_rldef_data(n, s)
     end
 
     return {
-        label = string.lower(label),
+        label = label,
         destination = destination,
         lnum = row_start + 1,
     }
