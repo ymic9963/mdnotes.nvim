@@ -229,6 +229,14 @@ function M.insert(opts)
         return
     end
 
+    if destination:match("%s") then
+        if silent == false then
+            vim.notify("Mdn: Destination cannot contain space characters...", vim.log.levels.ERROR)
+        end
+
+        return
+    end
+
     local txtdata = mdn.get_text({ location = opts.location })
     if txtdata.raw == nil then
         return
