@@ -55,7 +55,7 @@ function M.new_line_remap(key, inc_val)
         vim.fn.cursor({ lnum, #new_item + 1 })
     elseif key == "<CR>" then
         if ldata.text == "" then
-            vim.api.nvim_input("<ESC>S")
+            vim.api.nvim_input('<ESC>"_S')
 
             return
         end
