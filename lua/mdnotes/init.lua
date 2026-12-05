@@ -1105,6 +1105,10 @@ end
 function M.open(destination)
     vim.validate("destination", destination, "string")
 
+    if M.is_url(destination) == true then
+        return vim.ui.open(destination)
+    end
+
     local path, perror = M.get_path_from_destination(destination, true)
     if perror ~= nil and perror ~= -1 then
         vim.notify("Mdn: Error getting path from destination: " .. path .. ", " .. perror, vim.log.levels.ERROR)
@@ -1136,8 +1140,6 @@ function M.open(destination)
 
         return vim.api.nvim_get_current_buf()
     end
-
-    return vim.ui.open(destination)
 end
 
 ---Pretty print buf_fragments
