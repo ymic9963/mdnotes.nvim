@@ -47,7 +47,7 @@ M = {
     footnote = "^%[^([^%]]+)%]:%s?(.+)",
 
     text_dest = "%[([^%]]+)%]%((.+)%)",
-    dest_title = ".+%s\"([^\"]*)\"",
+    dest_title = ".+%s[\"\']([^\"\']*)[\"\']",
     dest_no_fragment = "^([^#]+).*",
     fragment = "#([^|]*)",
     wikilink_file = "^([^#|]+)",

@@ -107,8 +107,7 @@ local function get_il_data(n, s)
             text = vim.treesitter.get_node_text(child, s)
         elseif type == "link_destination" then
             destination = vim.treesitter.get_node_text(child, s)
-        end
-        if type == "link_title" then
+        elseif type == "link_title" then
             title = vim.treesitter.get_node_text(child, s)
         end
     end
@@ -352,19 +351,29 @@ end
 ---@return MdnReferenceLinkDefinition
 local function get_rldef_data(n, s)
     local row_start, _, _, _ = n:range()
-    local label, destination = "", ""
+    local label, destination, title = "", "", ""
     for child in n:iter_children() do
         local type = child:type()
         if type == "link_label" then
             label = vim.treesitter.get_node_text(child, s):sub(2,-2)
         elseif type == "link_destination" then
             destination = vim.treesitter.get_node_text(child, s)
+        elseif type == "link_title" then
+            title = vim.treesitter.get_node_text(child, s)
         end
+    end
+
+    local quote = title:sub(1,1)
+    if  quote == "\"" or quote == "'" then
+        --BUG: treesitter seems to not handle inline link titles
+        --and reference link titles the same
+        title = title:sub(2,-2)
     end
 
     return {
         label = label,
         destination = destination,
+        title = title,
         lnum = row_start + 1,
     }
 end

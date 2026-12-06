@@ -100,7 +100,7 @@ T['get_buf_reference_link_definitions()']['impl'] = function(suffix)
         "",
         "[mdnotes]: https://github.com/ymic9963/mdnotes.nvim",
         "[neovim]: https://www.neovim.io",
-        "[test]: https://example.org",
+        "[test]: https://example.org \"Example\"",
     }
     create_md_buffer(child, lines)
 
@@ -109,16 +109,19 @@ T['get_buf_reference_link_definitions()']['impl'] = function(suffix)
         {
             destination = "https://github.com/ymic9963/mdnotes.nvim",
             label = "mdnotes",
+            title = "",
             lnum = 13
         },
         {
             destination = "https://www.neovim.io",
             label = "neovim",
+            title = "",
             lnum = 14
         },
         {
             destination = "https://example.org",
             label = "test",
+            title = "Example",
             lnum = 15
         }
     })
@@ -155,16 +158,19 @@ T['populate_buf_reference_link_definitions()'] = function()
             {
                 destination = "https://github.com/ymic9963/mdnotes.nvim",
                 label = "mdnotes",
+                title = "",
                 lnum = 13
             },
             {
                 destination = "https://www.neovim.io",
                 label = "neovim",
+                title = "",
                 lnum = 14
             },
             {
                 destination = "https://example.org",
                 label = "test",
+                title = "",
                 lnum = 15
             },
         }
@@ -225,6 +231,7 @@ T['get_rl_definition()'] = function()
     eq(ret, {
         destination = "https://example.org",
         label = "test",
+        title = "",
         lnum = 15
     })
 end

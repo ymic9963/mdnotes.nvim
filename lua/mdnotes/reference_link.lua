@@ -9,6 +9,7 @@ local ts = require('mdnotes.treesitter')
 ---@class MdnReferenceLinkDefinition
 ---@field label string Reference link label
 ---@field destination string Reference link destination
+---@field title string Reference link title
 ---@field lnum integer Reference link definition line number
 
 ---Table containing buffer reference link defintions
@@ -146,7 +147,11 @@ function M.get_buf_reference_link_definitions_re(opts)
         local label, destination = line:match(patterns.reference_link_definition)
         if label and destination then
             if only_labels == false then
-                table.insert(reference_links, {label = label, destination = destination, lnum = lnum})
+                local title = destination:match(patterns.dest_title) or ""
+                if title ~= "" then
+                    destination = destination:sub(1, #destination - #title - 3) -- 2 quotes and 1 space
+                end
+                table.insert(reference_links, {label = label, destination = destination, title = title, lnum = lnum})
             else
                 table.insert(reference_links, label)
             end

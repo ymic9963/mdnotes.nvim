@@ -3298,6 +3298,7 @@ MdnReferenceLinkDefinition				*mdnotes.MdnReferenceLinkDefinition*
     Fields: ~
     • {label} (`string`) Reference link label
     • {destination} (`string`) Reference link destination
+    • {title} (`string`) Reference link title
     • {lnum} (`string`) Reference link defintion line number
 
 MdnBufReferenceLinkDefinitions				*mdnotes.MdnBufReferenceLinkDefinitions*
