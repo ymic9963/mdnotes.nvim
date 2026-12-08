@@ -89,6 +89,7 @@ M._exited_linewise_visual_mode = false
 ---@field asset_overwrite_behaviour '"overwrite"'|'"error"'? Behaviour when the asset being inserted already exists
 ---@field asset_delete_behaviour '"remove"'|'"garbage"'? Behaviour when the deleting an asset
 ---@field wikilink_delete_behaviour '"remove"'|'"garbage"'? Behaviour when the deleting a WikiLink
+---@field reference_link_insert_behaviour '"shortcut"'|'"collapsed"'? Type of reference link to insert when hovering or highlighting text
 ---@field open_behaviour '"buffer"'|'"tab"'|'"split"'|'"vsplit"'? Behaviour when opening buffers
 ---@field strong_format '"**"'|'"__"'? Strong format delimiter
 ---@field emphasis_format '"*"'|'"_"'? Emphasis format delimiter
@@ -109,6 +110,7 @@ local default_config = {
     asset_overwrite_behaviour = "error",
     asset_delete_behaviour = "garbage",
     wikilink_delete_behaviour = "garbage",
+    reference_link_insert_behaviour = "shortcut",
     open_behaviour = "buffer",
     strong_format = "**",
     emphasis_format = "*",
@@ -159,6 +161,7 @@ local function validate_config(user_config)
     vim.validate("asset_overwrite_behaviour", config.asset_overwrite_behaviour, "string", false, "'overwrite' or 'error'")
     vim.validate("asset_delete_behaviour", config.asset_delete_behaviour, "string", false, "'remove' or 'garbage'")
     vim.validate("wikilink_delete_behaviour", config.wikilink_delete_behaviour, "string", false, "'remove' or 'garbage'")
+    vim.validate("reference_link_insert_behaviour", config.reference_link_insert_behaviour, "string", false, "'shortcut' or 'collapsed'")
     vim.validate("open_behaviour", config.open_behaviour, "string", false, "'buffer', 'tab', 'split', or 'vsplit'")
     vim.validate("strong_format", config.strong_format, "string", false, "'**' or '__'")
     vim.validate("emphasis_format", config.emphasis_format, "string", false, "'*' or '_'")
@@ -922,33 +925,27 @@ function M.statistics(opts)
     vim.validate("buf", buf, "number")
     vim.validate("silent", silent, "boolean")
 
-    local bytes = 0
-    local chars = 0
-    local words = 0
-    local lines = 0
-    local ils = 0
-    local wls = 0
-    local rls = 0
-    local frefs = 0
-    local headings = 0
-
     local fn_wordcount
     vim.api.nvim_buf_call(buf, function()
         fn_wordcount = vim.fn.wordcount()
     end)
+
     local last_lnum = vim.fn.line('$')
 
-    bytes = fn_wordcount.bytes
-    chars = fn_wordcount.chars
-    words = fn_wordcount.words
-    lines = last_lnum
+    local bytes = fn_wordcount.bytes
+    local chars = fn_wordcount.chars
+    local words = fn_wordcount.words
+    local lines = last_lnum
 
     local func = function() end
-    ils = ils + #(M.parse_lines_re(patterns.inline_link, func, { location = { startl = 1, endl = last_lnum, buf = buf }, location_only = true}) or {})
-    wls = wls + #(M.parse_lines_re(patterns.wikilink, func, { location = { startl = 1, endl = last_lnum, buf = buf }, location_only = true }) or {})
-    rls = rls + #(M.parse_lines_re(patterns.reference_link, func, { location = { startl = 1, endl = last_lnum, buf = buf }, location_only = true }) or {})
-    frefs = frefs + #(M.parse_lines_re(patterns.footnote_reference, func, { location = { startl = 1, endl = last_lnum, buf = buf }, location_only = true }) or {})
-    headings = #M.get_buf_fragments({ buf = buf })
+    local ils = 0 + #(M.parse_lines_re(patterns.inline_link, func, { location = { startl = 1, endl = last_lnum, buf = buf }, location_only = true}) or {})
+    local wls = 0 + #(M.parse_lines_re(patterns.wikilink, func, { location = { startl = 1, endl = last_lnum, buf = buf }, location_only = true }) or {})
+    local frefs = 0 + #(M.parse_lines_re(patterns.footnote_reference, func, { location = { startl = 1, endl = last_lnum, buf = buf }, location_only = true }) or {})
+    local headings = #M.get_buf_fragments({ buf = buf })
+
+    -- FIX: Issue with reference links because of shortcut links matching multiple patterns
+    -- Also reference links are counted after parsing. Might not be a big problem
+    local rls = 0 + #(require('mdnotes.reference_link').parse_lines_re({ location = { startl = 1, endl = last_lnum, buf = buf } }) or {})
 
     -- NOTE: Tried to print "formatted words" but because URLs might contain
     -- `_word_` then `word` is matched in parse_lines
@@ -1212,13 +1209,15 @@ function M.parse_lines_re(pattern, parse_func, opts)
     local parsed_tbl = {}
     for _, v in ipairs(scan_tbl) do
         local data = parse_func({ location = {buf = buf, lnum = v.lnum, col_start = v.col_start, col_end = v.col_end }})
-        data = process_func(data)
-        if no_duplicates == true then
-            if is_parsed_tbl_duplicate(parsed_tbl, data) == false then
+        if data ~= nil then
+            data = process_func(data)
+            if no_duplicates == true then
+                if is_parsed_tbl_duplicate(parsed_tbl, data) == false then
+                    table.insert(parsed_tbl, data)
+                end
+            else
                 table.insert(parsed_tbl, data)
             end
-        else
-            table.insert(parsed_tbl, data)
         end
     end
 

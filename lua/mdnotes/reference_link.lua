@@ -21,6 +21,7 @@ M.buf_reference_link_definitions = {}
 ---@class MdnReferenceLinkData: MdnText
 ---@field text string Reference link text
 ---@field label string Reference link label
+---@field type '"full"'|'"collapsed"'|'"shortcut"'
 
 ---Get the reference link data such as the link text, link label, and the start and end columns
 ---@param opts {reference_link: string?, location: MdnInLineLocation?}?
@@ -41,6 +42,9 @@ function M.parse_re(opts)
     opts = opts or {}
 
     local reference_link = opts.reference_link
+    local locopts = opts.location or {}
+    local buf = locopts.buf or vim.api.nvim_get_current_buf()
+    local lnum = locopts.lnum or vim.fn.line('.')
 
     vim.validate("reference_link", reference_link, "string", true)
 
@@ -48,20 +52,51 @@ function M.parse_re(opts)
 
     if reference_link == nil then
         if not mdn.check_inline_markdown_syntax_re(patterns.reference_link, { location = opts.location }) then return nil end
+
+        -- Check if it thought a definition was a shortcut link
+        local line = vim.api.nvim_buf_get_lines(buf, lnum - 1, lnum, false)[1]
+        if line:match(patterns.reference_link_definition) then return nil end
+
         txtdata = mdn.get_text_in_pattern(patterns.reference_link, { location = opts.location })
         reference_link = txtdata.raw or ""
+
+        -- Check if inline link
+        if reference_link:match(patterns.inline_link) then
+            return nil
+        end
+
+        -- Check if WikiLink
+        if reference_link:match(patterns.wikilink) then
+            return nil
+        end
     end
 
     local text, label = reference_link:match(patterns.text_label)
+    local type = "full"
 
     if text and label == "" then
         label = text
+        type = "collapsed"
+    elseif text == nil and label == nil then
+        -- If it cannot find the text or the label try to see if it is a shortcut link
+        local col_start, shortcut_rl, col_end = reference_link:match(patterns.reference_link_shortcut)
+        if shortcut_rl then
+            txtdata.col_start = col_start
+            txtdata.col_start = col_start
+            txtdata.col_end = col_end
+            text = reference_link:match(patterns.text)
+            label = text
+            type = "shortcut"
+        end
     end
+
+    if text == nil and label == nil then return end
 
     -- Table key 'text' also exists in txtdata but does not get ovewritten with "keep" behaviour
     return vim.tbl_extend("force", {
         text = text,
         label = label,
+        type = type,
     }, txtdata)
 end
 
@@ -259,7 +294,18 @@ function M.insert(opts)
     local link_label = opts.label or ""
     local def_label = opts.label or txtdata.raw
 
-    vim.api.nvim_buf_set_text(txtdata.buf, txtdata.lnum - 1, txtdata.col_start - 1, txtdata.lnum - 1, txtdata.col_end, {'[' .. txtdata.raw .. '][' .. link_label .. ']'})
+    if mdn.config.reference_link_insert_behaviour == "collapsed" then
+        vim.api.nvim_buf_set_text(txtdata.buf, txtdata.lnum - 1, txtdata.col_start - 1, txtdata.lnum - 1, txtdata.col_end, {'[' .. txtdata.raw .. '][' .. link_label .. ']'})
+    elseif mdn.config.reference_link_insert_behaviour == "shortcut" then
+        if link_label == "" then
+            vim.api.nvim_buf_set_text(txtdata.buf, txtdata.lnum - 1, txtdata.col_start - 1, txtdata.lnum - 1, txtdata.col_end, {'[' .. txtdata.raw .. ']'})
+        elseif link_label == "[]" then
+            vim.api.nvim_buf_set_text(txtdata.buf, txtdata.lnum - 1, txtdata.col_start - 1, txtdata.lnum - 1, txtdata.col_end, {'[' .. txtdata.raw .. '][]'})
+            def_label = txtdata.raw
+        else
+            vim.api.nvim_buf_set_text(txtdata.buf, txtdata.lnum - 1, txtdata.col_start - 1, txtdata.lnum - 1, txtdata.col_end, {'[' .. txtdata.raw .. '][' .. link_label .. ']'})
+        end
+    end
 
     local rldef = M.get_rl_definition(link_label)
     if rldef == nil then
@@ -525,15 +571,20 @@ end
 
 ---Get an reference link string from an MdnReferenceLinkData object
 ---@param rldata MdnReferenceLinkData? Reference link object
----@return string reference_link
+---@return string? reference_link
 function M.get_rl_from_obj(rldata)
     vim.validate("rldata", rldata, "table", true)
     if rldata == nil then return "" end
+
     if rldata.text == rldata.label then
-        return '[' .. rldata.text .. '][]'
-    else
-        return '[' .. rldata.text .. '][' .. rldata.label .. ']'
+        if rldata.type == "collapsed" then
+            return '[' .. rldata.text .. '][]'
+        elseif rldata.type == "shortcut" then
+            return '[' .. rldata.text .. ']'
+        end
     end
+
+    return '[' .. rldata.text .. '][' .. rldata.label .. ']'
 end
 
 ---Rename reference link but do not update definition

@@ -74,9 +74,11 @@ Opened with `:Mdn inline_link open`. Inserted with `:Mdn inline_link toggle` and
     [link](destination "title")
 ```
 #### Reference Links
-Same rules for inline links apply to reference links. Full and collapsed reference links are supported.
+Same rules for inline links apply to reference links. Full, collapsed, and shortcut reference links are supported.
 ```
+    [link]
     [link][]
+
     [more][links]
 
     [link]: path/to/file#fragment 

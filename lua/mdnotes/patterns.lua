@@ -36,7 +36,8 @@ M = {
     strikethrough = "()(~~.-~~)()",
     inline_code = "()(`[^`]+`)()",
     autolink = "()(<.->)()",
-    reference_link = "()(%[[^%]]+%]%[[^%]]-%])()",
+    reference_link = "()(%[[^%^][^%]]+%]%[?[^%]]*%]?)()",
+    reference_link_shortcut = "()(%[[^%^][^%]]+%])()", -- is a sub-check for reference_link pattern
     footnote_reference = "()(%[^[^%]]+%])()",
 
     heading = "^([%#]+)[%s]+(.+)",
@@ -55,6 +56,7 @@ M = {
     wikilink_alias = ".+|([^|]+)",
     task = "[%s]-(%[[ xX]%])[%s]+.-",
     text_label = "%[([^%]]+)%]%[(.-)%]",
+    text = "%[([^%]]+)%]",
     footnote_identifier = "%[^([^%]]+)%]",
 }
 

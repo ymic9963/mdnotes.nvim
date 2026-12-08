@@ -537,6 +537,7 @@ function M.convert_to_reference(opts)
         text = ildata.text,
         label = ildata.text,
         lnum = ildata.lnum,
+        type = "shortcut", -- Would a config option for this be necessary?
         col_start = ildata.col_start,
         col_end = ildata.col_start + #ildata.text + 4,
         buf = ildata.buf

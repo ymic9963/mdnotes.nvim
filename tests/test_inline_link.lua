@@ -440,7 +440,7 @@ T['convert_to_reference()'] = function()
 
     lines = child.api.nvim_buf_get_lines(0, 0, -1, false)
     eq(lines, {
-        "[file1][]",
+        "[file1]",
         "[file1]: tests/test-data/files/file1.md",
     })
 end

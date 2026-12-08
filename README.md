@@ -79,6 +79,7 @@ Using the lazy.nvim package manager,
     asset_overwrite_behaviour = "error",   -- "overwrite" or "error" when finding assset file conflicts
     asset_delete_behaviour = "garbage",    -- move to "garbage" or "remove" asset when deleting
     wikilink_delete_behaviour = "garbage", -- move to "garbage" or "remove" WikiLink when deleting
+    reference_link_insert_behaviour = "shortcut", -- insert a "shortcut" or "collapsed" reference link when hovering or highlighting text
     open_behaviour = "buffer",             -- "buffer", "tab", "split", or "vsplit" to open when following links
     date_format = "%a %d %b %Y",           -- date format based on :h strftime()
     prefer_lsp = false,                    -- to prefer LSP functions than the mdnotes functions

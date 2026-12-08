@@ -11,6 +11,9 @@
 [test][]
 [test][]
 
+[test]
+[^test]
+
 [mdnotes]: https://github.com/ymic9963/mdnotes.nvim
 [neovim]: https://www.neovim.io
 [test]: formatting.md#emphasis-italic "title"

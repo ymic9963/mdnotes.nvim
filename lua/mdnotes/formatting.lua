@@ -148,7 +148,7 @@ function M.toggle(imetype, opts)
 
     opts = opts or {}
 
-    local ret = mdn.check_inline_markdown_syntax(imetype, { location = opts.location })
+    local ret, _ = mdn.check_inline_markdown_syntax(imetype, { location = opts.location })
     if ret == true then
         M.delete_format(imetype, opts)
     elseif ret == false then

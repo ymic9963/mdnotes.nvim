@@ -44,6 +44,9 @@ T['parse()']['impl'] = function(suffix)
         "[test][]",
         "[test][]",
         "",
+        "[test]",
+        "[^test]",
+        "",
         "[mdnotes]: https://github.com/ymic9963/mdnotes.nvim",
         "[neovim]: https://www.neovim.io",
         "[test]: https://example.org",
@@ -61,6 +64,7 @@ T['parse()']['impl'] = function(suffix)
         col_end = 11,
         cur_col = 2,
         raw = "[neovim][]",
+        type = "collapsed"
     })
 
     child.fn.cursor(2,2)
@@ -74,7 +78,30 @@ T['parse()']['impl'] = function(suffix)
         col_end = 15,
         cur_col = 2,
         raw = "[test][neovim]",
+        type = "full"
     })
+
+    child.fn.cursor(13,2)
+    ret = child.lua([[ return Mdn.reference_link.parse]] .. suffix .. [[() ]])
+    eq(ret, {
+        text = "test",
+        label = "test",
+        buf = 2,
+        lnum = 13,
+        col_start = 1,
+        col_end = 7,
+        cur_col = 2,
+        raw = "[test]",
+        type = "shortcut"
+    })
+
+    child.fn.cursor(14,2)
+    ret = child.lua([[ return Mdn.reference_link.parse]] .. suffix .. [[() ]])
+    eq(ret, vim.NIL)
+
+    child.fn.cursor(16,2)
+    ret = child.lua([[ return Mdn.reference_link.parse]] .. suffix .. [[() ]])
+    eq(ret, vim.NIL)
 end
 
 T['get_buf_reference_link_definitions()'] = new_set({
@@ -181,6 +208,7 @@ T['insert()'] = function()
     local lines = {
         "test",
         "test2",
+        "test3",
     }
     create_md_buffer(child, lines)
 
@@ -190,6 +218,7 @@ T['insert()'] = function()
     eq(lines, {
         "[test][label]",
         "test2",
+        "test3",
         "[label]: destination"
     })
 
@@ -198,9 +227,24 @@ T['insert()'] = function()
     lines = child.api.nvim_buf_get_lines(0, 0, -1, false)
     eq(lines, {
         "[test][label]",
-        "[test2][]",
+        "[test2]",
+        "test3",
         "[label]: destination",
         "[test2]: destination"
+    })
+
+
+    child.lua([[ Mdn.config.reference_link_insert_behaviour = "collapsed" ]])
+    child.fn.cursor(3,1)
+    child.lua([[ Mdn.reference_link.insert({ destination = "destination" }) ]])
+    lines = child.api.nvim_buf_get_lines(0, 0, -1, false)
+    eq(lines, {
+        "[test][label]",
+        "[test2]",
+        "[test3][]",
+        "[label]: destination",
+        "[test2]: destination",
+        "[test3]: destination"
     })
 end
 
@@ -468,6 +512,7 @@ T['parse_lines()']['impl'] = function(suffix)
             text = "file1",
             label = "file1",
             raw = "[file1][]",
+            type = "collapsed"
         }
     })
     ret = child.lua([[return Mdn.reference_link.parse_lines]] .. suffix .. [[({ str = true, location = {startl = 1, endl = vim.fn.line("$") }, silent = true }) ]])

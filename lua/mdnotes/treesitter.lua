@@ -5,7 +5,7 @@ local M = {}
 ---@param node TSNode
 ---@param source string|integer Buffer or string from which the node is extracted
 ---@param type_tbl table<string> Which type to check the node is
----@param get_data_func (fun(...):table) Function to get the data from the node. Different for each element
+---@param get_data_func (fun(...):table?) Function to get the data from the node. Different for each element
 ---@param is_node_type_func (fun(n: TSNode, s: string|integer):boolean) Optional function to do extra checks on the node
 ---@param location "'inline'"|"'multiline'"? Return the inline or multiline location. Leave nil for no location
 ---@return table?
@@ -29,6 +29,8 @@ local function process_node(node, source, type_tbl, get_data_func, is_node_type_
         end
 
         local data = get_data_func(node, source)
+        if data == nil then return nil end
+
         if type(source) == "number" then
             data.buf = source
         end
@@ -90,7 +92,7 @@ end
 
 ---@param n TSNode
 ---@param s string|integer Buffer or string from which the node is extracted
----@return MdnInlineLinkData
+---@return MdnInlineLinkData?
 local function get_il_data(n, s)
     local img_char = ""
     if n:type() == "image" then
@@ -126,7 +128,7 @@ end
 
 ---@param n TSNode
 ---@param s string|integer Buffer or string from which the node is extracted
----@return MdnFootnoteReferenceData
+---@return MdnFootnoteReferenceData?
 local function get_fref_data(n, s)
     local raw = vim.treesitter.get_node_text(n, s)
     local row_start, col_start, _, col_end = n:range()
@@ -151,7 +153,7 @@ end
 
 ---@param n TSNode
 ---@param s string|integer Buffer or string from which the node is extracted
----@return MdnText
+---@return MdnText?
 local function get_fd_data(n, s)
     local raw = vim.treesitter.get_node_text(n, s)
     local row_start, col_start, _, col_end = n:range()
@@ -166,7 +168,7 @@ end
 
 ---@param n TSNode
 ---@param s string|integer Buffer or string from which the node is extracted
----@return MdnListItemData
+---@return MdnListItemData?
 local function get_list_item_data(n, s)
     local marker, separator, text, list_type, task_state = "", "", "", "", ""
     for child in n:iter_children() do
@@ -199,7 +201,7 @@ end
 
 ---@param n TSNode
 ---@param s string|integer Buffer or string from which the node is extracted
----@return MdnReferenceLinkData
+---@return MdnReferenceLinkData?
 local function get_rl_data(n, s)
     local raw = vim.treesitter.get_node_text(n, s)
     local row_start, col_start, _, col_end = n:range()
@@ -214,14 +216,42 @@ local function get_rl_data(n, s)
         end
     end
 
+    if text:sub(1,1) == "^" then
+        return nil
+    end
+
     if label == "" then
         label = text
+    end
+
+    local rltype = ""
+    if n:type() == "full_reference_link" then
+        rltype = "full"
+    elseif n:type() == "collapsed_reference_link" then
+        rltype = "collapsed"
+    elseif n:type() == "shortcut_link" then
+        rltype = "shortcut"
+
+        -- Using markdown_inline parser for inline reference links
+        -- therefore definitions can get treated as shortcut links
+        local line
+        if type(s) == "string" then
+        elseif type(s) == "number" then
+            line = vim.api.nvim_buf_get_lines(s, row_start, row_start + 1, false)[1]
+        end
+
+        if col_end < #line then
+            if line:sub(col_end + 1, col_end + 1) == ":" then
+                return nil
+            end
+        end
     end
 
     return {
         raw = raw,
         text = text,
         label = label,
+        type = rltype,
         lnum = row_start + 1,
         col_start = col_start + 1,
         col_end = col_end + 1,
@@ -230,7 +260,7 @@ end
 
 ---@param n TSNode
 ---@param s string|integer Buffer or string from which the node is extracted
----@return MdnWikiLinkData
+---@return MdnWikiLinkData?
 local function get_wl_data(n, s)
     local row_start, col_start, _, col_end = n:range()
 
@@ -278,7 +308,7 @@ end
 
 ---@param n TSNode
 ---@param s string|integer Buffer or string from which the node is extracted
----@return MdnTable
+---@return MdnTable?
 local function get_table_data(n, s)
     local row_start, _, row_end, _ = n:range()
 
@@ -329,7 +359,7 @@ end
 
 ---@param n TSNode
 ---@param s string|integer Buffer or string from which the node is extracted
----@return MdnFragment
+---@return MdnFragment?
 local function get_atx_headings(n, s)
     local row_start, _, _, _ = n:range()
     local atx_heading = vim.treesitter.get_node_text(n, s)
@@ -348,7 +378,7 @@ end
 
 ---@param n TSNode
 ---@param s string|integer Buffer or string from which the node is extracted
----@return MdnReferenceLinkDefinition
+---@return MdnReferenceLinkDefinition?
 local function get_rldef_data(n, s)
     local row_start, _, _, _ = n:range()
     local label, destination, title = "", "", ""
@@ -380,7 +410,7 @@ end
 
 ---@param n TSNode
 ---@param s string|integer Buffer or string from which the node is extracted
----@return MdnReferenceLinkDefinition
+---@return MdnReferenceLinkDefinition?
 local function get_fn_data(n, s)
     local row_start, _, _, col_end = n:range()
 
@@ -458,7 +488,7 @@ M = {
         return process_node(node, source, {"uri_autolink"}, get_fd_data, ret_true, location)
     end,
     reference_link = function(node, source, location)
-        return process_node(node, source, {"collapsed_reference_link", "full_reference_link"}, get_rl_data, ret_true, location)
+        return process_node(node, source, {"full_reference_link", "collapsed_reference_link", "shortcut_link"}, get_rl_data, ret_true, location)
     end,
     footnote_reference = function(node, source, location)
         return process_node(node, source, {"shortcut_link"}, get_fref_data, is_fref, location)

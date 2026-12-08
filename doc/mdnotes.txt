@@ -123,6 +123,7 @@ The default config for `mdnotes` is shown below,
 	asset_overwrite_behaviour = "error",
 	asset_delete_behaviour = "garbage",
 	wikilink_delete_behaviour = "garbage",
+	reference_link_insert_behaviour = "shortcut",
 	open_behaviour = "buffer",
 	strong_format = "**",
 	emphasis_format = "*",
@@ -192,6 +193,11 @@ wikilink_delete_behaviour = `string`			*mdnotes-wikilinkt_delete_behaviour*
     Can take the values of `"remove"` or `"garbage"` which defines how the plugin 
     deletes the WikiLink. With `"remove"` it completely deletes the file. With
     `"garbage"` it will move the file to a folder named `garbage`.
+
+reference_link_insert_behaviour = `string`		*mdnotes-reference_link_insert_behaviour*
+
+    Can take the values of `"shortcut"` or `"collapsed"` which defines what
+    type of reference link gets inserted when hovering or highlighting text.
 
 open_behaviour = `string`				*mdnotes-open_behaviour*
 
@@ -676,6 +682,11 @@ to write the buffers if any command changes buffer contents.
     |'wildchar'| (`<Tab>` by default) autocompletes the {label} then a list of
     the available labels will be given. If no {label} is provided it uses the
     highlighted text along with the text in the clipboard as the destination.
+
+    If |mdnotes-reference_link_insert_behaviour| is set to `"shortcut"` it
+    inserts a shortcut reference link. A collapsed reference link can be
+    inserted by doing `:Mdn reference_link insert []` or by setting
+    |mdnotes-reference_link_insert_behaviour| to `"collapsed"`.
 
 :Mdn reference_link go_to_definition			*Mdn-reference_link-go_to_definition*
 
@@ -2241,7 +2252,7 @@ reference_link.insert({opts})		 		*mdnotes.reference_link.insert()*
 
     Insert a reference link from the clipboard using the currently highlighted
     text or the word under cursor. Uses the |quote+| register to paste from
-    clipboard. Default behaviour is to use a collapsed reference link.
+    clipboard. Default behaviour is to use a shortcut reference link.
 
     Parameters: ~
     • {opts}  (`table?`) Optional parameters:
