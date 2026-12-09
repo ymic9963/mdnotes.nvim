@@ -12,8 +12,7 @@ local M = {}
 local function process_node(node, source, type_tbl, get_data_func, is_node_type_func, location)
     if node == nil then return nil end
 
-    local ntype = node:type()
-    if vim.tbl_contains(type_tbl, ntype) and is_node_type_func(node, source) == true then
+    if node:named() == true and vim.tbl_contains(type_tbl, node:type()) and is_node_type_func(node, source) == true then
         local row_start, col_start, row_end, col_end = node:range()
         if location == "inline" then
             return {
