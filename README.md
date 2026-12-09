@@ -122,8 +122,9 @@ For the best Neovim Markdown note-taking experience, I've listed some other proj
     - [marksman](https://github.com/artempyanykh/marksman)
     - [iwe-org/iwe](https://github.com/iwe-org/iwe) with [iwe-org/iwe.nvim](https://github.com/iwe-org/iwe.nvim) (See their comparison [here](https://iwe.md/docs/concepts/comparison/#detailed-comparisons))
 - Spell checking (`:h spell`),
-    - [academic.nvim](https://github.com/ficd0/academic.nvim) - academic english dictionary
+    - [academic.nvim](https://github.com/ficd0/academic.nvim) - academic English dictionary
     - [vim-dirtytalk](https://github.com/psliwka/vim-dirtytalk) - programmers dictionary
+- [VimTeX](https://github.com/lervag/vimtex) for writing advanced LaTeX equations e.g. `$2 + 2 = 5$`
 
 Check out some [Other Cool Markdown-related Plugins](#-other-cool-markdown-related-plugins) that you may want to use alongside (or instead of) mdnotes.
 
