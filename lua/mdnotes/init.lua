@@ -1234,7 +1234,7 @@ function M.parse_lines_ts(tstype, opts)
 
     local parser, err = vim.treesitter.get_parser(buf, "markdown_inline")
     if parser == nil or err ~= nil then
-        vim.notify("Mdn: Error with treesitter 'markdown_inline' parser: " .. err, vim.log.levels.INFO)
+        vim.notify("Mdn: Error with treesitter 'markdown_inline' parser: " .. err, vim.log.levels.ERROR)
         return
     end
 
