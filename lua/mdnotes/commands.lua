@@ -16,6 +16,7 @@ local get_commands = function() return {
         inline_code_toggle = require("mdnotes.formatting").inline_code_toggle,
         autolink_toggle = require("mdnotes.formatting").autolink_toggle,
         fenced_code_block_toggle = require("mdnotes.formatting").fenced_code_block_toggle,
+        thematic_break_insert = require("mdnotes.formatting").thematic_break_insert,
     },
     list = {
         task_list_toggle = require("mdnotes.list").task_list_toggle,

@@ -127,6 +127,7 @@ The default config for `mdnotes` is shown below,
 	open_behaviour = "buffer",
 	strong_format = "**",
 	emphasis_format = "*",
+	thematic_break_format = "---",
 	date_format = "%a %d %b %Y",
 	prefer_lsp = false,
 	auto_list_continuation = true,
@@ -216,6 +217,11 @@ emphasis_format = `string`				*mdnotes-emphasis_format*
 
     Can take the valid values of `"*"` or `"_"` which defines how the
     Markdown `*emphasis*` or `_emphasis_` formatting is executed.
+
+thematic_break_format = `string`			*mdnotes-thematic_break_format*
+
+    Can take the valid values of `"***"`, `"___"`, or `"---"`which
+    defines how the Markdown thematic break is inserted.
 
 date_format = `string`	 				*mdnotes-date_format*
 
@@ -557,6 +563,13 @@ to write the buffers if any command changes buffer contents.
 
     Place the current line or the selected lines within a fenced code block.
     Execute again to remove the fenced code block surrounding the lines.
+
+:Mdn formatting thematic_break_insert 			*:Mdn-formatting-thematic_break_insert*
+
+    Insert a thematic break. Depends on |mdnotes-thematic_break_format|.
+
+    This command just inserts three characters but it is implemented to include
+    as much as possible from the Markdown specification. 
 
 :Mdn journal insert_entry				*:Mdn-journal-insert_entry*
 
@@ -1759,6 +1772,15 @@ formatting.delete_fence({opts}) 			*mdnotes.formatting.delete_fence()*
 formatting.fenced_code_block_toggle({opts}) 		*mdnotes.formatting.fenced_code_block_toggle()*
 
     Toggle inserting and deleting a fenced code block.
+
+    Parameters: ~
+    • {opts}  (`table?`) Optional parameters:
+              • {location} (`MdnMultiLineLocation?`)
+		inline text location
+
+formatting.thematic_break_insert({opts}) 		*mdnotes.formatting.thematic_break_insert()*
+
+    Insert a thematic break. Depends on |mdnotes-thematic_break_format|.
 
     Parameters: ~
     • {opts}  (`table?`) Optional parameters:

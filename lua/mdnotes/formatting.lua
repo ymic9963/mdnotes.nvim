@@ -320,4 +320,16 @@ function M.fenced_code_block_toggle(opts)
 
 end
 
+---Insert a thematic break
+---@param opts {location: MdnInLineLocation?}?
+function M.thematic_break_insert(opts)
+    vim.validate("opts", opts, "table", true)
+    opts = opts or {}
+
+    local locopts = opts.location or {}
+    local buf = locopts.buf or vim.api.nvim_get_current_buf()
+    local lnum = locopts.lnum or vim.fn.line('.')
+    vim.api.nvim_buf_set_lines(buf, lnum - 1, lnum, false, {mdn.config.thematic_break_format})
+end
+
 return M

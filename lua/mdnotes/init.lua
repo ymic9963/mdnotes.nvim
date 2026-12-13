@@ -93,6 +93,7 @@ M._exited_linewise_visual_mode = false
 ---@field open_behaviour '"buffer"'|'"tab"'|'"split"'|'"vsplit"'? Behaviour when opening buffers
 ---@field strong_format '"**"'|'"__"'? Strong format delimiter
 ---@field emphasis_format '"*"'|'"_"'? Emphasis format delimiter
+---@field thematic_break_format '"***"'|'"___"'|'"---"'? Thematic break format
 ---@field date_format string? Date format when using journal_insert_entry(), see :h strftime()
 ---@field prefer_lsp boolean? To prefer Markdown LSP functions rather than the mdnotes functions
 ---@field auto_list_continuation boolean? Automatic list continuation
@@ -114,6 +115,7 @@ local default_config = {
     open_behaviour = "buffer",
     strong_format = "**",
     emphasis_format = "*",
+    thematic_break_format = "---",
     date_format = "%a %d %b %Y",
     prefer_lsp = false,
     auto_list_continuation = true,
@@ -165,6 +167,7 @@ local function validate_config(user_config)
     vim.validate("open_behaviour", config.open_behaviour, "string", false, "'buffer', 'tab', 'split', or 'vsplit'")
     vim.validate("strong_format", config.strong_format, "string", false, "'**' or '__'")
     vim.validate("emphasis_format", config.emphasis_format, "string", false, "'*' or '_'")
+    vim.validate("thematic_break_format", config.thematic_break_format, "string", false, "'***', '___', or '---'")
     vim.validate("date_format", config.date_format, "string")
     vim.validate("prefer_lsp", config.prefer_lsp, "boolean")
     vim.validate("auto_list_continuation", config.auto_list_continuation, "boolean")

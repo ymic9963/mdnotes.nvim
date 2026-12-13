@@ -45,6 +45,11 @@ M.check = function()
         config_ok = false
     end
 
+    if not vim.tbl_contains({"***", "___", "---"}, config.thematic_break_format) then
+        vim.health.error(("'thematic_break_format' characters '%s' are invalid. Can only use '***', '___', or '---'. Defaulting to '*'"):format(M.config.thematic_break_format))
+        config_ok = false
+    end
+
     if mdnotes.cwd == nil then
         vim.health.error("Could not retrieve the current working directory")
     end
