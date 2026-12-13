@@ -87,6 +87,7 @@ local get_commands = function() return {
         next = require("mdnotes.heading").next,
         previous = require("mdnotes.heading").previous,
         go_to = require("mdnotes.heading").go_to,
+        view_buf_fragments = require("mdnotes.heading").view_buf_fragments,
     },
     reference_link = {
         open = require("mdnotes.reference_link").open,
@@ -116,7 +117,6 @@ local get_commands = function() return {
         populate_buf_fragments = require("mdnotes").populate_buf_fragments,
         open_containing_folder = require("mdnotes").open_containing_folder,
         statistics = require("mdnotes").statistics,
-        view_fragments = require("mdnotes").view_fragments,
         run_demo = require("mdnotes.demo").run,
     },
     user = vim.deepcopy(require('mdnotes').config.user_commands, true)

@@ -775,7 +775,7 @@ function M.best_fit(opts)
 
     opts = opts or {}
     local silent = opts.silent or false
-    local write = opts.write ~= true
+    local write = opts.write ~= false
     local search_opts = opts.search or {}
     local tdata = opts.tdata
 
@@ -1177,6 +1177,26 @@ function M.populate(opts)
             end
         end
     end
+end
+
+---Pretty print a table
+---@param tdata MdnTable
+function M.print(tdata)
+    -- Copy so that it's not passed by reference
+    local contents = vim.deepcopy(tdata.contents, true)
+
+    -- Append a blank entry to have a | at the end
+    for _, v in ipairs(contents) do
+        table.insert(v, "")
+    end
+
+    -- Concatinate with |
+    local text = ""
+    for _, v in ipairs(contents) do
+        text = text .. "|" .. table.concat(v, "|") .. "\n"
+    end
+
+    vim.print(text)
 end
 
 return M

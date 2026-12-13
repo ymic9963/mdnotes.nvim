@@ -3,6 +3,7 @@
 local M = {}
 
 local mdn = require('mdnotes')
+local tbl = require('mdnotes.table')
 
 ---Get the Markdown heading that the specified line is under
 ---Defaults to current buffer and current line
@@ -139,6 +140,33 @@ function M.picker(on_end, buf)
     }
 
     return mdn.mdn_picker(fragments, on_end, ui_opts)
+end
+
+---Pretty print buf_fragments
+function M.view_buf_fragments()
+    local buf = vim.api.nvim_get_current_buf()
+    local fragments = M.buf_fragments[buf]
+
+    if fragments == nil then
+        vim.notify("Mdn: No fragments to print...", vim.log.levels.ERROR)
+        return
+    end
+
+    local tdata = {}
+    tdata.contents = {{"Fragment Text", "GFM Style Fragment"}}
+
+    for _, v in pairs(fragments) do
+        table.insert(tdata.contents, {v.text, v.gfm})
+    end
+
+    ---@diagnostic disable-next-line
+    tdata = tbl.best_fit({ tdata = tdata, write = false })
+    if tdata == nil then
+        vim.notify("Mdn: No fragments to print...", vim.log.levels.ERROR)
+        return
+    end
+
+    tbl.print(tdata)
 end
 
 return M

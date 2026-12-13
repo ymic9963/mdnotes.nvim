@@ -667,6 +667,10 @@ to write the buffers if any command changes buffer contents.
    (`<Tab>` by default) autocompletes the {headingl}. If no {heading}
    is provided it opens a picker. 
 
+:Mdn heading view_buf_fragments 			*Mdn-heading-view_buf_fragments*
+
+    View the headings and GFM-style fragments of the current buffer.
+
 :Mdn reference_link open 				*Mdn-reference_link-open*
 
     Opens the reference link under the cursor with |vim.ui.open()|.
@@ -790,10 +794,6 @@ to write the buffers if any command changes buffer contents.
    Show statistics of the current buffer about the bytes, characters,
    words, lines, inline links, WikiLinks, reference links, footnote
    references, and headings.
-
-:Mdn miscellaneous view_fragments 			*Mdn-miscellaneous-view_fragments*
-
-    View the headings and GFM-style fragments of the current buffer.
 
 :Mdn miscellaneous run_demo 				*Mdn-miscellaneous-run_demo*
 
@@ -1049,7 +1049,7 @@ convert_text_to_gfm({text}) 				*mdnotes.convert_text_to_gfm()*
     Return: ~
     • (`string`): Converted text
 
-populate_buf_fragments({buf}) 			*mdnotes.populate_buf_fragments()*
+populate_buf_fragments({buf}) 				*mdnotes.populate_buf_fragments()*
 
     Parse the fragments in the specified buffer and update |mdnotes.buf_fragments|.
 
@@ -1177,10 +1177,6 @@ open({destination})					*mdnotes.open()*
       |mdnotes.get_fragment_from_destination()| internally so it returns
       all their errors except `-1`.
 
-view_fragments() 					*mdnotes.view_fragments()*
-
-    Pretty print |mdnotes.buf_fragments|.
-
 parse_lines_re({pattern}, {parse_func}, {opts})		*mdnotes.parse_lines_re()*
 
     Parse the {pattern} in the specified lines using {parse_func}. Only works
@@ -1256,7 +1252,7 @@ assets.open_containing_folder({opts}) 			*mdnotes.assets.open_containing_folder(
               • {silent} (`boolean?`, default `false`)
 		silence notifications
 
-assets.get_file_paths_from_cb()			*mdnotes.assets.get_file_paths_from_cb()*
+assets.get_file_paths_from_cb()				*mdnotes.assets.get_file_paths_from_cb()*
 
     Calls the corresponding script to read the clipboard.
 
@@ -1809,6 +1805,10 @@ heading.previous()					*mdnotes.heading.goto_previous()*
 
     Use |mdnotes.heading.go_to()| with an increment of -1.
 
+heading.view_buf_fragments() 				*mdnotes.heading.view_buf_fragments()*
+
+    Pretty print |mdnotes.buf_fragments|.
+
 history.buf_history					*mdnotes.history.buf_history*
 
     Table containing the sequential buffer history of the visited Markdown
@@ -1817,7 +1817,7 @@ history.buf_history					*mdnotes.history.buf_history*
     previously in, the buffer history removes everything past the buffer they
     went back to, and appends the buffer they've moved forward to.
 
-history.current_index				*mdnotes.history.current_index*
+history.current_index					*mdnotes.history.current_index*
 
     Current index being pointed to in the |mdnotes.buf_history| table. 
 
@@ -2772,6 +2772,13 @@ table.column_sort_descending({opts}) 			*mdnotes.table.column_sort_descending()*
     Return: ~
     • (`MdnTableContents`)
 
+table.parse_columns_to_lines({contents}) 		*mdnotes.table.parse_columns_to_lines()*
+
+    Parse columns back to lines.
+
+    Parameters: ~
+    • {contents}  (`MdnTableContents?`)
+
 table.populate({opts}) 					*mdnotes.table.populate()*
 
     Interactively populate a table using |vim.ui.input()|. Also highlights the
@@ -2781,12 +2788,14 @@ table.populate({opts}) 					*mdnotes.table.populate()*
     • {opts}  (`table?`) Optional parameters:
               • {search} (`MdnSearchOpts?`, defaults to under the cursor)
 
-table.parse_columns_to_lines({contents}) 		*mdnotes.table.parse_columns_to_lines()
+table.print({opts}) 					*mdnotes.table.print()*
 
-    Parse columns back to lines.
+    Pretty print a table.
 
     Parameters: ~
-    • {contents}  (`MdnTableContents?`)
+    • {opts}  (`table?`) Optional parameters:
+              • {tdata} (`MdnTable?`)
+		table data to use
 
 toc.generate({opts})					*mdnotes.toc.generate()*
 

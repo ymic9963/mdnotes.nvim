@@ -1114,7 +1114,7 @@ function M.open(destination)
 
     local fragment, ferror = M.get_fragment_from_destination(destination, true)
     if ferror ~= nil and ferror ~= -1 then
-        vim.notify("Mdn: Error getting fragment from destination: " .. fragment .. ", " .. ferror .. ". Ensure you have the correct fragment with ':Mdn miscellaneous view_fragments'", vim.log.levels.ERROR)
+        vim.notify("Mdn: Error getting fragment from destination: " .. fragment .. ", " .. ferror .. ". Ensure you have the correct fragment with ':Mdn miscellaneous view_buf_fragments'", vim.log.levels.ERROR)
         return fragment .. ", " .. ferror
     end
 
@@ -1137,19 +1137,6 @@ function M.open(destination)
 
         return vim.api.nvim_get_current_buf()
     end
-end
-
----Pretty print buf_fragments
-function M.view_fragments()
-    local buf = vim.api.nvim_get_current_buf()
-    local fragments = M.buf_fragments[buf]
-
-    local text = "\t-Heading- | -GFM Style-\n"
-    for i, v in pairs(fragments) do
-        text = text .. i .. "\t" .. v.text .. " | #" .. v.gfm .. "\n"
-    end
-
-    vim.print(text)
 end
 
 local function is_parsed_tbl_duplicate(parsed_tbl, data)
