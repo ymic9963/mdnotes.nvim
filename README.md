@@ -31,8 +31,8 @@ For a complete descriptive feature list with their associated commands, please s
 - **Reference links**: Open, insert, delete, update, manage, convert to inline link and vice versa
 - **Footnotes**: Insert, update, renumber, go-to, find references, and cleanup
 - **ToC**: Generate, update, and browse table of contents
-- Ordered and unordered list continuation and renumbering, with task list toggling
-- Navigate to index file or dynamic journal files
+- **Lists**: Ordered and unordered list continuation and renumbering, with task list toggling
+- Navigate to index file or dynamic journal files with auto-inserting journal entries
 - Sequential Markdown buffer history
 - Heading navigation
 - Outliner mode

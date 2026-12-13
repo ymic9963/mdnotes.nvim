@@ -45,7 +45,7 @@ All the features of `mdnotes` and their associated commands are listed and categ
 - Populate a table interactively with `:Mdn table populate`.
 
 ## 🧭 General Navigation
-- Set your index and journal files and go there with `:Mdn index` and `:Mdn journal`.
+- Set your index and journal files and go there with `:Mdn index go_to` and `:Mdn journal go_to`.
 - Can go backwards and forwards in notes history by using `:Mdn history go_back` and  `:Mdn history go_forward`.
 - Use `:Mdn heading next/previous` to easily navigate headings. 
 

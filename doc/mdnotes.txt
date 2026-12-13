@@ -315,13 +315,15 @@ The Mdnotes plugin uses categories and subcommands through calling
 `:Mdn <category> <subcommand>`.The commands are listed below. Make sure
 to write the buffers if any command changes buffer contents. 
 
-:Mdn index	 	                              	*:Mdn-index*
+:Mdn index go_to 	                               	*:Mdn-index-go_to*
 
-    Opens the index file depending on |mdnotes-open_behaviour|
+    Opens the index file depending on |mdnotes-open_behaviour| and
+    |mdnotes-index_file|.
 
-:Mdn journal 	                                      	*:Mdn-journal*
+:Mdn journal go_to                                     	*:Mdn-journal-go_to*
 
-    Opens the journal file depending on |mdnotes-open_behaviour|
+    Opens the journal file depending on |mdnotes-open_behaviour| and
+    |mdnotes-journal_file|.
 
 :Mdn outliner toggle					*:Mdn-outliner-toggle*
 
@@ -372,6 +374,8 @@ to write the buffers if any command changes buffer contents.
     select which WikiLink to go to. If invoking |'wildchar'| (`<Tab>` by
     default) to autocomplete the {wikilink} then a list of the available links
     will be given.
+
+    Depends on |mdnotes-open_behaviour|.
 
 :Mdn wikilink follow_hor 				*:Mdn-wikilink-follow_hor*
 
@@ -537,12 +541,14 @@ to write the buffers if any command changes buffer contents.
 :Mdn formatting strong_toggle				*:Mdn-formatting-strong_toggle*
 
     Toggle Markdown `**strong**` syntax. Select a word and execute the command
-    or hover over already strong text to remove.
+    or hover over already strong text to remove. Depends on
+    |mdnotes-strong_format|.
 
 :Mdn formatting emphasis_toggle				*:Mdn-formatting-emphasis_toggle*
 
     Toggle Markdown `*emphasis*` syntax. Select a word and execute the command
-    or hover over already strong text to remove.
+    or hover over already strong text to remove.  Depends on
+    |mdnotes-emphasis_format|
 
 :Mdn formatting strikethrough_toggle			*:Mdn-formatting-strikethrough_toggle*
 
@@ -574,8 +580,8 @@ to write the buffers if any command changes buffer contents.
 :Mdn journal insert_entry				*:Mdn-journal-insert_entry*
 
     Insert at the top of the file the current date and time along with a separator.
-    Useful when using a journal. Gets called automatically when using its
-    corresponding autocmd (|mdnotes-autocmds|).
+    Change the date format with |mdnotes-date_format|. Useful when using a journal.
+    Gets called automatically when using its corresponding autocmd (|mdnotes-autocmds|).
 
 :Mdn list task_list_toggle				*:Mdn-list-task_list_toggle*
 
