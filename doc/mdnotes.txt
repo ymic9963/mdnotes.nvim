@@ -709,13 +709,6 @@ to write the buffers if any command changes buffer contents.
 
     Cleanup unused reference links and reference link definitions.
 
-							*Mdn-reference_link-populate_buf_reference_link_definitions*
-:Mdn reference_link populate_buf_reference_link_definitions
-
-    Update or populate the |mdnotes.reference_link.buf_reference_link_definitions|
-    table containing the fragments for the current buffer. Happens automatically
-    if its option in |mdnotes-autocmds is set.
-
 :Mdn reference_link rename 				*Mdn-reference_link-rename*
 
     Rename reference link but do not update definition.
@@ -763,12 +756,6 @@ to write the buffers if any command changes buffer contents.
     Performs a cleanup of unused footnotes and footnote references before
     renumbering.
 
-:Mdn footnote populate_buf_footnotes 			*Mdn-footnote-populate_buf_footnotes*
-
-    Update or populate the |mdnotes.buf_footnotes| table containing
-    the fragments for the current buffer. Happens automatically
-    if its option in |mdnotes-autocmds is set.
-
 :Mdn miscellaneous set_cwd				*Mdn-miscellaneous-set_cwd*
 
    Set the Mdnotes cwd variable to the current working directory. Happens
@@ -784,6 +771,19 @@ to write the buffers if any command changes buffer contents.
    Update or populate the |mdnotes.buf_fragments| table containing the fragments
    for the current buffer. Happens automatically if its option in
    |mdnotes-autocmds is set.
+
+							*Mdn-miscellaneous-populate_buf_reference_link_definitions*
+:Mdn miscellaneous populate_buf_reference_link_definitions
+
+    Update or populate the |mdnotes.reference_link.buf_reference_link_definitions|
+    table containing the fragments for the current buffer. Happens automatically
+    if its option in |mdnotes-autocmds is set.
+
+:Mdn miscellaneous populate_buf_footnotes 		*Mdn-miscellaneous-populate_buf_footnotes*
+
+    Update or populate the |mdnotes.buf_footnotes| table containing
+    the fragments for the current buffer. Happens automatically
+    if its option in |mdnotes-autocmds is set.
 
 :Mdn miscellaneous open_containing_folder		*Mdn-miscellaneous-open_containing_folder*
 
