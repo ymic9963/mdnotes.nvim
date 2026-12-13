@@ -1114,7 +1114,7 @@ function M.open(destination)
 
     local fragment, ferror = M.get_fragment_from_destination(destination, true)
     if ferror ~= nil and ferror ~= -1 then
-        vim.notify("Mdn: Error getting fragment from destination: " .. fragment .. ", " .. ferror .. ". Ensure you have the correct fragment with ':Mdn miscellaneous view_buf_fragments'", vim.log.levels.ERROR)
+        vim.notify("Mdn: Error getting fragment from destination: " .. fragment .. ", " .. ferror .. ". Ensure you have the correct fragment with ':Mdn misc view_buf_fragments'", vim.log.levels.ERROR)
         return fragment .. ", " .. ferror
     end
 

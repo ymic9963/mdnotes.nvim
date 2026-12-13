@@ -83,13 +83,13 @@ All the features of `mdnotes` and their associated commands are listed and categ
 ## 🧍‍♂️ Uncategorised
 - Implements an outliner mode by doing `:Mdn outliner_toggle`. Make sure to exit afterwards by re-toggling. Can also use outliner-like indentation with `:Mdn outliner indent/unindent`.
 - Journal entries are automatically inserted to the journal file, but can also be done manually with `:Mdn journal insert_entry`. 
-- Open your folder containing the current file with `:Mdn miscellaneous open_containing_folder`. 
+- Open your folder containing the current file with `:Mdn misc open_containing_folder`. 
 - Tips for repeating last command, find/replace words, finding tags, and finding files, can be found in [TIPS.md](TIPS.md).
 - Opt-in use of existing Markdown LSP functions by setting `prefer_lsp = true`.
 - Supports Windows eccentricities.
 - Create user commands within the `:Mdn user` namespace for better organisation.
 - See `:h mdnotes-wikilink-graphs` for a starter Python script for creating a node graph to visualise your WikiLinks.
-- View statistics of current buffer with `:Mdn miscellaneous statistics` which shows number of bytes, characters, words, lines, inline links, reference links, footnotes, WikiLinks, and headings.
+- View statistics of current buffer with `:Mdn misc statistics` which shows number of bytes, characters, words, lines, inline links, reference links, footnotes, WikiLinks, and headings.
 - View current buffer headings/fragments alongside their GFM-style equivalent with `:Mdn heading view_buf_fragments`.
 - Supports pickers that override `:h vim.ui.select()`, see `:h mdnotes-pickers`. Currently supports mini.pick, snacks.picker, telescope, and fzf-lua.
 - Exposes most internal functions to provide an API as to allow an extensible note-taking experience. See `:h mdnotes-api` for function documentation and `:h mdnotes-api-examples` for example usage.

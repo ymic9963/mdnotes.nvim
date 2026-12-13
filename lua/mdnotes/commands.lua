@@ -109,7 +109,7 @@ local get_commands = function() return {
         find_references = require("mdnotes.footnote").find_references,
         renumber = require("mdnotes.footnote").renumber,
     },
-    miscellaneous = {
+    misc = {
         set_cwd = require("mdnotes").set_cwd,
         record_buf = require("mdnotes.history").record_buf,
         populate_buf_fragments = require("mdnotes").populate_buf_fragments,

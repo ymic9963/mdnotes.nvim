@@ -756,46 +756,46 @@ to write the buffers if any command changes buffer contents.
     Performs a cleanup of unused footnotes and footnote references before
     renumbering.
 
-:Mdn miscellaneous set_cwd				*Mdn-miscellaneous-set_cwd*
+:Mdn misc set_cwd					*Mdn-misc-set_cwd*
 
    Set the Mdnotes cwd variable to the current working directory. Happens
    automatically if its option in |mdnotes-autocmds| is set.
 
-:Mdn miscellaneous record_buf				*Mdn-miscellaneous-record_buf*
+:Mdn misc record_buf					*Mdn-misc-record_buf*
 
    Record current buffer number to the buffer history. Happens automatically
    if its option in |mdnotes-autocmds| is set.
 
-:Mdn miscellaneous populate_buf_fragments		*Mdn-miscellaneous-populate_buf_fragments*
+:Mdn misc populate_buf_fragments			*Mdn-misc-populate_buf_fragments*
 
    Update or populate the |mdnotes.buf_fragments| table containing the fragments
    for the current buffer. Happens automatically if its option in
    |mdnotes-autocmds is set.
 
-							*Mdn-miscellaneous-populate_buf_reference_link_definitions*
-:Mdn miscellaneous populate_buf_reference_link_definitions
+							*Mdn-misc-populate_buf_reference_link_definitions*
+:Mdn misc populate_buf_reference_link_definitions
 
     Update or populate the |mdnotes.reference_link.buf_reference_link_definitions|
     table containing the fragments for the current buffer. Happens automatically
     if its option in |mdnotes-autocmds is set.
 
-:Mdn miscellaneous populate_buf_footnotes 		*Mdn-miscellaneous-populate_buf_footnotes*
+:Mdn misc populate_buf_footnotes 			*Mdn-misc-populate_buf_footnotes*
 
     Update or populate the |mdnotes.buf_footnotes| table containing
     the fragments for the current buffer. Happens automatically
     if its option in |mdnotes-autocmds is set.
 
-:Mdn miscellaneous open_containing_folder		*Mdn-miscellaneous-open_containing_folder*
+:Mdn misc open_containing_folder			*Mdn-misc-open_containing_folder*
 
    Open the current file's containing folder.
 
-:Mdn miscellaneous statistics				*Mdn-miscellaneous-statistics*
+:Mdn misc statistics					*Mdn-misc-statistics*
 
    Show statistics of the current buffer about the bytes, characters,
    words, lines, inline links, WikiLinks, reference links, footnote
    references, and headings.
 
-:Mdn miscellaneous run_demo 				*Mdn-miscellaneous-run_demo*
+:Mdn misc run_demo 					*Mdn-misc-run_demo*
 
     Run Mdnotes demo in the current buffer.
 

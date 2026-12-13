@@ -8,7 +8,7 @@
 ---
 https://github.com/user-attachments/assets/3748c650-c281-4685-aa0f-81db29959310
 
-*The above demo can be executed using `:Mdn miscellaneous run_demo` but it does not showcase all mdnotes.nvim features*
+*The above demo can be executed using `:Mdn misc run_demo` but it does not showcase all mdnotes.nvim features*
 
 ---
 
