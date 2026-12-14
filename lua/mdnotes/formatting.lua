@@ -332,4 +332,34 @@ function M.thematic_break_insert(opts)
     vim.api.nvim_buf_set_lines(buf, lnum - 1, lnum, false, {mdn.config.thematic_break_format})
 end
 
+
+---@param line string
+---@return boolean
+function M.is_block_quote(line)
+    if line:match(patterns.block_quote) then
+        return true
+    else
+        return false
+    end
+end
+
+---Toggle block quotes
+---@param opts {location: MdnInLineLocation?}?
+function M.block_quote_toggle(opts)
+    vim.validate("opts", opts, "table", true)
+    opts = opts or {}
+
+    local locopts = opts.location or {}
+    local buf = locopts.buf or vim.api.nvim_get_current_buf()
+    local lnum = locopts.lnum or vim.fn.line('.')
+    local line = vim.api.nvim_buf_get_lines(buf, lnum - 1, lnum, false)[1]
+
+    if M.is_block_quote(line) == true then
+        local col = line:find(">", 1, true) or 1
+        vim.api.nvim_buf_set_lines(buf, lnum - 1, lnum, false, {line:sub(col + 1):match("%s*(.+)")})
+    else
+        vim.api.nvim_buf_set_lines(buf, lnum - 1, lnum, false, {"> " .. line})
+    end
+end
+
 return M

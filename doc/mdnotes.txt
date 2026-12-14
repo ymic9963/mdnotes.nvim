@@ -560,8 +560,8 @@ to write the buffers if any command changes buffer contents.
     Toggle Markdown `inline code` (``) syntax. Select a word and execute the command
     or hover over already strong text to remove.
 
-:Mdn formatting autolink_toggle				*:Mdn-formatting-autolink_toggle
-*
+:Mdn formatting autolink_toggle				*:Mdn-formatting-autolink_toggle*
+
     Toggle Markdown `<autolink>` (<>) syntax. Select a word and execute the command
     or hover over already strong text to remove.
 
@@ -576,6 +576,10 @@ to write the buffers if any command changes buffer contents.
 
     This command just inserts three characters but it is implemented to include
     as much as possible from the Markdown specification. 
+
+:Mdn formatting block_quote_toggle			*:Mdn-formatting-block_quote_toggle*
+
+    Toggle inserting and deleting a block quote with a space character `> `.
 
 :Mdn journal insert_entry				*:Mdn-journal-insert_entry*
 
@@ -1787,6 +1791,25 @@ formatting.fenced_code_block_toggle({opts}) 		*mdnotes.formatting.fenced_code_bl
 formatting.thematic_break_insert({opts}) 		*mdnotes.formatting.thematic_break_insert()*
 
     Insert a thematic break. Depends on |mdnotes-thematic_break_format|.
+
+    Parameters: ~
+    • {opts}  (`table?`) Optional parameters:
+              • {location} (`MdnMultiLineLocation?`)
+		inline text location
+
+formatting.is_block_quote({line}) 			*mdnotes.formatting.is_block_quote()*
+
+    Check if {line} is in a block quote.
+
+    Parameters: ~
+    • {line}  (`string`) 
+
+    Return: ~
+    • (`boolean`)
+
+formatting.block_quote_toggle({opts}) 			*mdnotes.formatting.block_quote_toggle()*
+
+    Toggle inserting and deleting a block quote.
 
     Parameters: ~
     • {opts}  (`table?`) Optional parameters:

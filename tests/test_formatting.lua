@@ -209,4 +209,24 @@ T['fenced_code_block()'] = function()
     })
 end
 
+T['block_quote_toggle()'] = function()
+    -- Setup test buffer
+    local lines = {
+        "Block quote"
+    }
+    local buf = create_md_buffer(child, lines)
+
+    child.lua([[Mdn.formatting.block_quote_toggle()]])
+    lines = child.api.nvim_buf_get_lines(buf, 0, -1, false)
+    eq(lines, {
+        "> Block quote",
+    })
+
+    child.lua([[Mdn.formatting.block_quote_toggle()]])
+    lines = child.api.nvim_buf_get_lines(buf, 0, -1, false)
+    eq(lines, {
+        "Block quote",
+    })
+end
+
 return T

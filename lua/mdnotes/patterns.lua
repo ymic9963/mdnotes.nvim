@@ -46,6 +46,7 @@ M = {
     reference_link_definition = "^%[([^%]]+)%]:%s?(.+)",
     code_fence = "^```.-",
     footnote = "^%[^([^%]]+)%]:%s?(.+)",
+    block_quote = "^%s->%s-.*",
 
     text_dest = "%[([^%]]+)%]%((.+)%)",
     dest_title = ".+%s[\"\']([^\"\']*)[\"\']",
