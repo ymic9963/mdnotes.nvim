@@ -107,6 +107,10 @@ Toggled with `:Mdn formatting <format>_toggle`. Using `_` for the strong and emp
     ~~strikethrough~~
     `inline code`
     <autolink>
+    ---
+    ***
+    ___
+    > block quote
 ```
 ### Lists
 All ordered and unordered CommonMark lists along with GFM task lists are supported.
