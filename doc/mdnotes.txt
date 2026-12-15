@@ -541,29 +541,29 @@ to write the buffers if any command changes buffer contents.
 :Mdn formatting strong_toggle				*:Mdn-formatting-strong_toggle*
 
     Toggle Markdown `**strong**` syntax. Select a word and execute the command
-    or hover over already strong text to remove. Depends on
+    or hover over already formatted text to remove. Depends on
     |mdnotes-strong_format|.
 
 :Mdn formatting emphasis_toggle				*:Mdn-formatting-emphasis_toggle*
 
     Toggle Markdown `*emphasis*` syntax. Select a word and execute the command
-    or hover over already strong text to remove.  Depends on
+    or hover over already formatted text to remove.  Depends on
     |mdnotes-emphasis_format|
 
 :Mdn formatting strikethrough_toggle			*:Mdn-formatting-strikethrough_toggle*
 
     Toggle Markdown `~~strikethrough~~` syntax. Select a word and execute the 
-    command or hover over already strong text to remove.
+    command or hover over already formatted text to remove.
 
 :Mdn formatting inline_code_toggle			*:Mdn-formatting-inline_code_toggle*
 
     Toggle Markdown `inline code` (``) syntax. Select a word and execute the command
-    or hover over already strong text to remove.
+    or hover over already formatted text to remove.
 
 :Mdn formatting autolink_toggle				*:Mdn-formatting-autolink_toggle*
 
     Toggle Markdown `<autolink>` (<>) syntax. Select a word and execute the command
-    or hover over already strong text to remove.
+    or hover over already formatted text to remove.
 
 :Mdn formatting fenced_code_block_toggle		*:Mdn-formatting-fenced_code_block_toggle*
 
