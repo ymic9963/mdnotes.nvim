@@ -107,10 +107,21 @@ Toggled with `:Mdn formatting <format>_toggle`. Using `_` for the strong and emp
     ~~strikethrough~~
     `inline code`
     <autolink>
-    ---
-    ***
-    ___
     > block quote
+    $inline math$
+
+Thematic breaks:
+                ---
+                ***
+                ___
+
+Fended blocks:
+                ```
+                Fenced code block
+                ```
+                $$
+                Fenced math block
+                $$
 ```
 ### Lists
 All ordered and unordered CommonMark lists along with GFM task lists are supported.

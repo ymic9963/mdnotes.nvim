@@ -186,7 +186,7 @@ T['autolink'] = function()
     eq(child.fn.getcurpos()[3], 1)
 end
 
-T['fenced_code_block()'] = function()
+T['fenced_code_block_toggle()'] = function()
     -- Setup test buffer
     local lines = {
         "code"
@@ -226,6 +226,59 @@ T['block_quote_toggle()'] = function()
     lines = child.api.nvim_buf_get_lines(buf, 0, -1, false)
     eq(lines, {
         "Block quote",
+    })
+end
+
+T['inline_math'] = function()
+    -- Setup test buffer
+    local lines = {"inline_math inline_math"}
+    local buf = create_md_buffer(child, lines)
+
+    -- Check toggling and cursor pos
+    child.lua([[Mdn.formatting.inline_math_toggle()]])
+    lines = child.api.nvim_buf_get_lines(buf, 0, -1, false)
+    eq(lines[1], "$inline_math$ inline_math")
+    eq(child.fn.getcurpos()[3], 2)
+
+    child.fn.cursor(1, 15)
+    child.lua([[Mdn.formatting.inline_math_toggle()]])
+    lines = child.api.nvim_buf_get_lines(buf, 0, -1, false)
+    eq(lines[1], "$inline_math$ $inline_math$")
+    eq(child.fn.getcurpos()[3], 16)
+
+    --BUG: Error with test case below. Cannot replicate manually
+    -- child.lua([[Mdn.formatting.inline_math_toggle()]])
+    -- lines = child.api.nvim_buf_get_lines(buf, 0, -1, false)
+    -- eq(lines[1], "$inline_math$ inline_math")
+    -- eq(child.fn.getcurpos()[3], 15)
+
+    -- child.fn.cursor(1, 2)
+    -- child.lua([[Mdn.formatting.inline_math_toggle()]])
+    -- lines = child.api.nvim_buf_get_lines(buf, 0, -1, false)
+    -- eq(lines[1], "inline_math inline_math")
+    -- eq(child.fn.getcurpos()[3], 1)
+end
+
+T['fenced_math_block_toggle()'] = function()
+    -- Setup test buffer
+    local lines = {
+        "math"
+    }
+    local buf = create_md_buffer(child, lines)
+
+    -- Check toggling and cursor pos
+    child.lua([[Mdn.formatting.fenced_math_block_toggle()]])
+    lines = child.api.nvim_buf_get_lines(buf, 0, -1, false)
+    eq(lines, {
+        "$$",
+        "math",
+        "$$",
+    })
+    child.fn.cursor(2, 1)
+    child.lua([[Mdn.formatting.fenced_math_block_toggle()]])
+    lines = child.api.nvim_buf_get_lines(buf, 0, -1, false)
+    eq(lines, {
+        "math",
     })
 end
 

@@ -39,3 +39,10 @@ code
 ## Block Quote
 > Block quote
 Block quote
+
+## Math
+Inline $2 + 2 = 5$ math
+
+$$
+2 + 2 = 5
+$$

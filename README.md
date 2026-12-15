@@ -23,7 +23,7 @@ Optional supplementary documentation to read before using is in [SUPPLEMENTARY.m
 For a complete descriptive feature list with their associated commands, please see [FEATURES.md](FEATURES.md).
 
 - Uses subcommands with opt-in default key mappings and opt-out autocmds
-- **Formatting**: Toggling for strong, emphasis, inline code, strikethrough, autolink, fenced code blocks, block quotes
+- **Formatting**: Toggling for strong, emphasis, inline code, strikethrough, autolink, inline math, fenced math blocks, fenced code blocks, block quotes
 - **Inline links**: Open, toggle, rename, relink, normalize, and convert to reference link
 - **WikiLinks**: Create, follow, delete, convert to inline link, find or rename references
 - **Assets**: Insert, manage, view, and delete assets

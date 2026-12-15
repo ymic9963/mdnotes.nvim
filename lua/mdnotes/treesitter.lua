@@ -507,6 +507,9 @@ M = {
     footnote = function(node, source, location)
         return process_node(node, source, {"shortcut_link"}, get_fn_data, is_fn, location)
     end,
+    inline_math = function(node, source, location)
+        return process_node(node, source, {"inline_formula"}, get_fd_data, ret_true, location)
+    end,
 }
 
 return M

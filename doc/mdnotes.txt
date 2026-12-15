@@ -567,7 +567,7 @@ to write the buffers if any command changes buffer contents.
 
 :Mdn formatting fenced_code_block_toggle		*:Mdn-formatting-fenced_code_block_toggle*
 
-    Place the current line or the selected lines within a fenced code block.
+    Place the current line or the selected lines within a fenced code block (```).
     Execute again to remove the fenced code block surrounding the lines.
 
 :Mdn formatting thematic_break_insert 			*:Mdn-formatting-thematic_break_insert*
@@ -580,6 +580,16 @@ to write the buffers if any command changes buffer contents.
 :Mdn formatting block_quote_toggle			*:Mdn-formatting-block_quote_toggle*
 
     Toggle inserting and deleting a block quote with a space character `> `.
+
+:Mdn formatting inline_math_toggle			*:Mdn-formatting-inline_math_toggle*
+
+    Toggle Markdown `$inline_math$` ($$) syntax. Select a word and execute the command
+    or hover over already formatted text to remove.
+
+:Mdn formatting fenced_math_block_toggle		*:Mdn-formatting-fenced_math_block_toggle*
+
+    Place the current line or the selected lines within a fenced code math block (`$$$`).
+    Execute again to remove the fenced math block surrounding the lines.
 
 :Mdn journal insert_entry				*:Mdn-journal-insert_entry*
 
@@ -1810,6 +1820,27 @@ formatting.is_block_quote({line}) 			*mdnotes.formatting.is_block_quote()*
 formatting.block_quote_toggle({opts}) 			*mdnotes.formatting.block_quote_toggle()*
 
     Toggle inserting and deleting a block quote.
+
+    Parameters: ~
+    • {opts}  (`table?`) Optional parameters:
+              • {location} (`MdnMultiLineLocation?`)
+		inline text location
+
+formatting.inline_math_toggle({opts})			*mdnotes.formatting.inline_math_toggle()*
+
+    Toggle Markdown `$inline_math$` ($$) syntax. Select a word and execute the command
+    or hover over already formatted text to remove.
+
+    Parameters: ~
+    • {opts}  (`table?`) Optional parameters:
+              • {location} (`MdnInLineLocation?`)
+		inline text location
+              • {split_delimiter} (`boolean?`, default `false`)
+		split format delimiter string in half
+
+formatting.fenced_math_block_toggle({opts}) 		*mdnotes.formatting.fenced_math_block_toggle()*
+
+    Toggle inserting and deleting a fenced math block.
 
     Parameters: ~
     • {opts}  (`table?`) Optional parameters:

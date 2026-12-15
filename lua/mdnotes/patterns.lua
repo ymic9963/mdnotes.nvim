@@ -39,6 +39,7 @@ M = {
     reference_link = "()(%[[^%^][^%]]+%]%[?[^%]]*%]?)()",
     reference_link_shortcut = "()(%[[^%^][^%]]+%])()", -- is a sub-check for reference_link pattern
     footnote_reference = "()(%[^[^%]]+%])()",
+    inline_math = "()($.-$)()",
 
     heading = "^([%#]+)[%s]+(.+)",
     unordered_list = "^([%s]-)([-+*])[%s](.*)",
@@ -47,6 +48,7 @@ M = {
     code_fence = "^```.-",
     footnote = "^%[^([^%]]+)%]:%s?(.+)",
     block_quote = "^%s->%s-.*",
+    math_fence = "^$$.-",
 
     text_dest = "%[([^%]]+)%]%((.+)%)",
     dest_title = ".+%s[\"\']([^\"\']*)[\"\']",

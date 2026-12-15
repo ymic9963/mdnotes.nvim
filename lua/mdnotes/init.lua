@@ -6,7 +6,7 @@ local uv = vim.loop or vim.uv
 local patterns = require('mdnotes.patterns')
 local ts = require('mdnotes.treesitter')
 
----Supported inlinr Markdown element types
+---Supported inline Markdown element types
 ---@alias MdnSupportedInlineMEType
 ---| '"wikilink"'
 ---| '"inline_link"'
@@ -17,6 +17,7 @@ local ts = require('mdnotes.treesitter')
 ---| '"autolink"'
 ---| '"reference_link"'
 ---| '"footnote_reference"'
+---| '"inline_math"'
 
 ---@class MdnInLineLocation
 ---@field buf integer? Buffer number
@@ -477,6 +478,15 @@ function M.check_inline_markdown_syntax_ts(imetype, opts)
         -- Try again with not the parent node
         if pos_tbl == nil then
             pos_tbl = process_node(node, buf, "inline")
+        end
+
+        -- Try again with the parent parent node
+        -- Required to detect inline math
+        if pos_tbl == nil then
+            local _node = node:parent()
+            if _node ~= nil then
+                pos_tbl = process_node(_node:parent(), buf, "inline")
+            end
         end
 
         if pos_tbl == nil then

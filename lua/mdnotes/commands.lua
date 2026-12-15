@@ -18,6 +18,8 @@ local get_commands = function() return {
         fenced_code_block_toggle = require("mdnotes.formatting").fenced_code_block_toggle,
         thematic_break_insert = require("mdnotes.formatting").thematic_break_insert,
         block_quote_toggle = require("mdnotes.formatting").block_quote_toggle,
+        inline_math_toggle = require("mdnotes.formatting").inline_math_toggle,
+        fenced_math_block_toggle = require("mdnotes.formatting").fenced_math_block_toggle,
     },
     list = {
         task_list_toggle = require("mdnotes.list").task_list_toggle,

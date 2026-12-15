@@ -21,6 +21,7 @@ M.format_delimiters = {
     inline_link = {ldel = "[", rdel = "]()"},
     reference_link = {ldel = "[", rdel = "][]"},
     footnote_reference = {ldel = "[^", rdel = "]"},
+    inline_math = {ldel = "$", rdel = "$"},
 }
 
 ---Insert a Markdown format
@@ -360,6 +361,35 @@ function M.block_quote_toggle(opts)
     else
         vim.api.nvim_buf_set_lines(buf, lnum - 1, lnum, false, {"> " .. line})
     end
+end
+
+---Toggle the emphasis Markdown formatting
+---@param opts MdnFormattingOpts?
+function M.inline_math_toggle(opts)
+    vim.validate("opts", opts, "table", true)
+    opts = opts or {}
+
+    M.toggle("inline_math", opts)
+end
+
+---Toggle fenced code block
+---@param opts {location: MdnMultiLineLocation?}?
+function M.fenced_math_block_toggle(opts)
+    vim.validate("opts", opts, "table", true)
+    opts = opts or {}
+
+    local locopts = opts.location or {}
+    local mbvalid = M.check_fence_valid(patterns.math_fence, {search = {buf = locopts.buf}})
+    if mbvalid.valid == true then
+        M.delete_fence({location = {
+            buf = mbvalid.buf,
+            startl = mbvalid.startl,
+            endl = mbvalid.endl,
+        }})
+    else
+        M.insert_fence("$$", {location = locopts})
+    end
+
 end
 
 return M
