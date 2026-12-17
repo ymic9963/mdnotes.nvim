@@ -31,7 +31,7 @@ if mdnotes().config.auto_list_continuation == true then
 end
 
 ---Default keymaps
-if mdnotes().config.default_keymaps then
+if mdnotes().config.default_keymaps == true then
     vim.keymap.set('n', '<leader>mgx', ':Mdn inline_link open<CR>', { buffer = true, desc = "Open inline link URI under cursor" })
     vim.keymap.set('n', '<leader>mgf', ':Mdn wikilink follow<CR>', { buffer = true, desc = "Open markdown file from WikiLink" })
     vim.keymap.set('n', '<leader>mgF', ':Mdn wikilink follow_hor<CR>', { buffer = true, desc = "Open markdown file from WikiLink in a horizontal split" })
