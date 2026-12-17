@@ -18,9 +18,7 @@ function M.get_heading(opts)
     local silent = opts.silent or false
 
     local index = 0
-    local get_buf_fragments = mdn.get_buf_fragments
-
-    local fragments = get_buf_fragments({buf = buf})
+    local fragments = mdn.get_buf_fragments({buf = buf})
     if fragments == nil then
         if silent == false then
             vim.notify("Mdn: Buffer not parsed", vim.log.levels.ERROR)
@@ -145,7 +143,7 @@ end
 ---Pretty print buf_fragments
 function M.view_buf_fragments()
     local buf = vim.api.nvim_get_current_buf()
-    local fragments = M.buf_fragments[buf]
+    local fragments = mdn.buf_fragments[buf]
 
     if fragments == nil then
         vim.notify("Mdn: No fragments to print...", vim.log.levels.ERROR)
