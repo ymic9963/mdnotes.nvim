@@ -1,4 +1,7 @@
 # File 7
 
-[asset1](assets/asset1.txt)
-[asset2 spaces](<assets/asset2 spaces.txt>)
+text before [asset1](assets/asset1.txt) text after
+text before [asset2 spaces] text after
+
+
+[asset2 spaces]: <assets/asset2 spaces.txt>

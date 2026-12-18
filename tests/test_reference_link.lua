@@ -128,6 +128,7 @@ T['get_buf_reference_link_definitions()']['impl'] = function(suffix)
         "[mdnotes]: https://github.com/ymic9963/mdnotes.nvim",
         "[neovim]: https://www.neovim.io",
         "[test]: https://example.org \"Example\"",
+        "[spaces]: <spaces spaces>",
     }
     create_md_buffer(child, lines)
 
@@ -150,6 +151,12 @@ T['get_buf_reference_link_definitions()']['impl'] = function(suffix)
             label = "test",
             title = "Example",
             lnum = 15
+        },
+        {
+            destination = "spaces spaces",
+            label = "spaces",
+            title = "",
+            lnum = 16
         }
     })
 

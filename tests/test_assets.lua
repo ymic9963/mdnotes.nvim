@@ -138,16 +138,17 @@ T['download_website_html()'] = function()
     vim.fs.rm('./tests/test-data/files/assets/https_neovim_io_.html')
 end
 
-T['delete()'] = function()
+T['delete() inline link'] = function()
     child.cmd([[
     edit tests/test-data/files/assets/asset4.txt
     write
     edit tests/test-data/files/file7.md
     ]])
 
-    child.api.nvim_buf_set_lines(0, -1, -1, false, {"[asset4.txt](assets/asset4.txt)"})
+    child.api.nvim_buf_set_lines(0, 4, 5, false, {"[asset4.txt](assets/asset4.txt)"})
     child.cmd([[write]])
 
+    -- Delete file in inline link to garbage
     local ret = child.lua([[
     Mdn.set_cwd()
     return {
@@ -169,13 +170,16 @@ T['delete()'] = function()
     eq(lines,  {
         "# File 7",
         "",
-        "[asset1](assets/asset1.txt)",
-        "[asset2 spaces](<assets/asset2 spaces.txt>)",
+        "text before [asset1](assets/asset1.txt) text after",
+        "text before [asset2 spaces] text after",
         "asset4.txt",
+        "",
+        "[asset2 spaces]: <assets/asset2 spaces.txt>",
     })
-    child.api.nvim_buf_set_lines(0, -2, -1, false, {})
+    child.api.nvim_buf_set_lines(0, 4, 5, false, {""})
 
-    child.api.nvim_buf_set_lines(0, -1, -1, false, {"[asset4.txt](assets/asset4.txt)"})
+    -- Check if it removes the inline link if the file doesn't exist
+    child.api.nvim_buf_set_lines(0, 4, 5, false, {"[asset4.txt](assets/asset4.txt)"})
     ret = child.lua([[
     Mdn.set_cwd()
     return {
@@ -187,11 +191,80 @@ T['delete()'] = function()
     eq(lines,  {
         "# File 7",
         "",
-        "[asset1](assets/asset1.txt)",
-        "[asset2 spaces](<assets/asset2 spaces.txt>)",
+        "text before [asset1](assets/asset1.txt) text after",
+        "text before [asset2 spaces] text after",
         "asset4.txt",
+        "",
+        "[asset2 spaces]: <assets/asset2 spaces.txt>",
     })
 
+    child.api.nvim_buf_set_lines(0, 4, 5, false, {""})
+    child.cmd([[write]])
+end
+
+T['delete() reference link'] = function()
+    child.cmd([[
+    edit tests/test-data/files/assets/asset4.txt
+    write
+    edit tests/test-data/files/file7.md
+    ]])
+
+    child.api.nvim_buf_set_lines(0, 4, 5, false, {"[asset4.txt]"})
+    child.api.nvim_buf_set_lines(0, -1, -1, false, {"[asset4.txt]: assets/asset4.txt"})
+    child.cmd([[write]])
+
+    -- Delete file in reference link to garbage
+    local ret = child.lua([[
+    Mdn.set_cwd()
+    return {
+        Mdn.assets.delete({
+            destination = "assets/asset4.txt",
+            skip_input = true })
+        }
+        ]])
+    eq(ret[1] , true)
+    eq(vim.fs.basename(ret[2]) , "asset4.txt")
+    eq(
+        vim.fs.basename(vim.fs.find("asset4.txt", { path = './tests/test-data/files/garbage' })[1]),
+        "asset4.txt"
+    )
+    vim.fs.rm('./tests/test-data/files/garbage', {recursive = true})
+    child.cmd([[write]])
+
+    local lines = child.api.nvim_buf_get_lines(0, 0, -1, false)
+    eq(lines,  {
+        "# File 7",
+        "",
+        "text before [asset1](assets/asset1.txt) text after",
+        "text before [asset2 spaces] text after",
+        "asset4.txt",
+        "",
+        "[asset2 spaces]: <assets/asset2 spaces.txt>",
+    })
+    child.api.nvim_buf_set_lines(0, 4, 5, false, {""})
+
+    -- Check if it removes the reference link if the file doesn't exist
+    child.api.nvim_buf_set_lines(0, 4, 5, false, {"[asset4.txt]"})
+    child.api.nvim_buf_set_lines(0, -1, -1, false, {"[asset4.txt]: assets/asset4.txt"})
+    ret = child.lua([[
+    Mdn.set_cwd()
+    return {
+        Mdn.assets.delete({
+        destination = "assets/asset4.txt",
+        skip_input = true })
+    }]])
+    child.cmd([[write]])
+    eq(lines,  {
+        "# File 7",
+        "",
+        "text before [asset1](assets/asset1.txt) text after",
+        "text before [asset2 spaces] text after",
+        "asset4.txt",
+        "",
+        "[asset2 spaces]: <assets/asset2 spaces.txt>",
+    })
+
+    child.api.nvim_buf_set_lines(0, 4, 5, false, {""})
     child.api.nvim_buf_set_lines(0, -2, -1, false, {})
     child.cmd([[write]])
 end

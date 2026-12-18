@@ -5,7 +5,7 @@ local M = {}
 local uv = vim.loop or vim.uv
 local mdn = require('mdnotes')
 local il  = require('mdnotes.inline_link')
-local patterns = require('mdnotes.patterns')
+local rl  = require('mdnotes.reference_link')
 
 ---Resolve the assets path from the config
 ---@return string path Assets path
@@ -297,27 +297,50 @@ function M.get_used_assets(opts)
     local silent = opts.silent or false
     vim.validate("silent", silent, "boolean")
 
-    local destination = ""
-    local used_assets = {}
     local temp_qflist = vim.fn.getqflist()
 
     if silent == false then
         vim.notify("Mdn: Searching for used assets...", vim.log.levels.INFO)
     end
 
-    -- Grep inline links with asset paths
-    local pattern = "\\]\\(<?" .. M.get_assets_folder_name() .. "/"
+    -- Grep asset paths
+    local pattern = M.get_assets_folder_name() .. "/.+"
     mdn.mdn_grep(pattern, mdn.cwd)
     local assets_list = vim.fn.getqflist()
 
+    local used_assets = {}
+
+    -- Check for inline links containing asset
     for _, v in ipairs(assets_list) do
-        for _, inline_link, _ in v.text:gmatch(patterns.inline_link) do
-            _, destination = inline_link:match(patterns.text_dest)
+        local valid, pos_tbl = mdn.check_inline_markdown_syntax("inline_link", {
+            location = {
+                buf = v.bufnr,
+                lnum = v.lnum,
+                cur_col = v.col
+            },
+        })
+        if valid == true then
+            local ildata = il.parse({location = pos_tbl})
+            if ildata ~= nil then
+                table.insert(used_assets, vim.fs.basename(ildata.destination))
+            end
+        end
+    end
 
-            -- Remove any < or > from destination
-            destination = destination:gsub("[<>]?", "")
-
-            table.insert(used_assets, vim.fs.basename(destination))
+    -- Check for reference link definitions containing asset
+    for _, v in ipairs(assets_list) do
+        local rldefs = rl.get_buf_reference_link_definitions({buf = v.bufnr})
+        if rldefs ~= nil then
+            local rldef
+            for _, vv in ipairs(rldefs) do
+                if vv.lnum == v.lnum then
+                    rldef = vv
+                    break
+                end
+            end
+            if rldef ~= nil then
+                table.insert(used_assets, vim.fs.basename(rldef.destination))
+            end
         end
     end
 
@@ -502,11 +525,24 @@ function M.delete(opts)
 
     local destination = opts.destination
 
-    local ildata
+    local linkdata
     if destination == nil then
-        ildata = il.parse({ location = opts.location, keep_pointy_brackets = false }) or {}
-        if ildata.destination == nil then return false, nil end
-        destination = ildata.destination
+        linkdata = il.parse({ location = opts.location, keep_pointy_brackets = false })
+        if linkdata == nil then
+            -- If an inline link can't be parsed then try parsing a reference link
+            linkdata = rl.parse({ location = opts.location, keep_pointy_brackets = false })
+            if linkdata == nil then
+                return false, nil
+            end
+
+            -- Overwrite to be used in next line
+            linkdata = rl.get_rl_definition(linkdata.label, linkdata.buf) ---@diagnostic disable-line
+
+            if linkdata == nil then
+                return false, nil
+            end
+        end
+        destination = linkdata.destination
     end
 
     local is_deleted = false
@@ -587,22 +623,45 @@ function M.delete(opts)
         local assets_list = vim.fn.getqflist()
 
         for _,v in ipairs(assets_list) do
-            vim.api.nvim_buf_call(v.bufnr, function()
-                local ildata2 = il.parse({  location = {
+            local ildata, rldef = vim.api.nvim_buf_call(v.bufnr, function()
+                local _ildata = il.parse({  location = {
                     lnum = v.lnum,
                     col_start = v.col,
                 }})
-                if ildata2 == nil then return is_deleted, asset_path end
-                vim.api.nvim_buf_set_text(ildata2.buf, ildata2.lnum - 1, ildata2.col_start - 1, ildata2.lnum - 1, ildata2.col_end - 1, {ildata2.text})
+
+                --TODO: Parsing reference links and getting definition is awkward
+                local _rldef
+                local _rldefs = rl.get_buf_reference_link_definitions({buf = v.bufnr})
+                if _rldefs ~= nil then
+                    for _, vv in ipairs(_rldefs) do
+                        if vv.lnum == v.lnum then
+                            _rldef = vv
+                            break
+                        end
+                    end
+                end
+
+                return _ildata, _rldef
             end)
+
+            if ildata ~= nil and rldef == nil then
+                vim.api.nvim_buf_set_text(ildata.buf, ildata.lnum - 1, ildata.col_start - 1, ildata.lnum - 1, ildata.col_end - 1, {ildata.text})
+            elseif rldef ~= nil and ildata == nil then
+                vim.print(rldef)
+                vim.api.nvim_buf_set_lines(v.bufnr, rldef.lnum - 1, rldef.lnum, false, {})
+
+                -- Cleanup the reference links with no definition
+                rl.cleanup({buf = v.bufnr})
+            end
         end
 
         vim.fn.setqflist(temp_qflist)
 
-        if ildata ~= nil then
-            local new_col = ildata.cur_col - 2
+        -- TODO: Need to improve parsing for rldata and remove the cur_col check here
+        if linkdata ~= nil and linkdata.cur_col ~= nil then
+            local new_col = linkdata.cur_col - 2
             if new_col < 1 then new_col = 1 end
-            vim.fn.cursor({ildata.lnum, new_col})
+            vim.fn.cursor({linkdata.lnum, new_col})
         end
     end
 

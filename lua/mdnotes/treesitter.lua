@@ -2,6 +2,8 @@
 
 local M = {}
 
+local remove_pointy_brackets = function(destination) return require('mdnotes').remove_pointy_brackets(destination) end
+
 ---@param node TSNode
 ---@param source string|integer Buffer or string from which the node is extracted
 ---@param type_tbl table<string> Which type to check the node is
@@ -116,7 +118,7 @@ local function get_il_data(n, s)
     return {
         raw = raw,
         text = text,
-        destination = destination,
+        destination = remove_pointy_brackets(destination),
         title = title,
         img_char = img_char,
         lnum = row_start + 1,
@@ -401,7 +403,7 @@ local function get_rldef_data(n, s)
 
     return {
         label = label,
-        destination = destination,
+        destination = remove_pointy_brackets(destination),
         title = title,
         lnum = row_start + 1,
     }

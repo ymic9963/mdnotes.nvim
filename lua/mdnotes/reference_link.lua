@@ -186,7 +186,7 @@ function M.get_buf_reference_link_definitions_re(opts)
                 if title ~= "" then
                     destination = destination:sub(1, #destination - #title - 3) -- 2 quotes and 1 space
                 end
-                table.insert(reference_links, {label = label, destination = destination, title = title, lnum = lnum})
+                table.insert(reference_links, {label = label, destination = mdn.remove_pointy_brackets(destination), title = title, lnum = lnum})
             else
                 table.insert(reference_links, label)
             end
