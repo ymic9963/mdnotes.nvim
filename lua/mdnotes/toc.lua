@@ -208,7 +208,7 @@ end
 
 ---Browse the ToC in a location list. Uses gO if LSP is enabled.
 function M.browse()
-    if check_markdown_lsp_cur_buf() then
+    if mdn.check_markdown_lsp_cur_buf() then
         vim.api.nvim_feedkeys("gO", "n", true)
 
         return
