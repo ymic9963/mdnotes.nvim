@@ -448,7 +448,7 @@ function M.update_definition(opts)
     local rldef = M.get_rl_definition(label, buf)
     if rldef == nil then
         if silent == false then
-            vim.notify("Mdn: No definition found for label '" .. label .. "'. If you can confirm it exists, try writing the buf or parse definitions manually with ':Mdn reference_link populate_buf_reference_link_definitions'", vim.log.levels.ERROR)
+            vim.notify("Mdn: No definition found for label '" .. label .. "'. If you can confirm it exists, try writing the buf or parse definitions manually with ':Mdn misc populate_buf_reference_link_definitions'", vim.log.levels.ERROR)
         end
 
         return
@@ -705,7 +705,7 @@ function M.open(opts)
     local rldef = M.get_rl_definition(rldata.label, rldata.buf, {keep_pointy_brackets = false})
     if rldef == nil then
         if silent == false and mdn.default_ui_select == vim.ui.select then
-            vim.notify("Mdn: No definition found for label '" .. rldata.label .. "'. If you can confirm it exists, try writing the buf or parse definitions manually with ':Mdn reference_link populate_buf_reference_link_definitions'", vim.log.levels.ERROR)
+            vim.notify("Mdn: No definition found for label '" .. rldata.label .. "'. If you can confirm it exists, try writing the buf or parse definitions manually with ':Mdn misc populate_buf_reference_link_definitions'", vim.log.levels.ERROR)
         end
 
         return "no definition found"
@@ -727,7 +727,7 @@ function M.convert_to_inline(opts)
 
     local rldef = M.get_rl_definition(rldata.label, rldata.buf)
     if rldef == nil then
-        vim.notify("Mdn: No definition found for label '" .. rldata.label .. "'. If you can confirm it exists, try writing the buf or parse definitions manually with ':Mdn reference_link populate_buf_reference_link_definitions'", vim.log.levels.ERROR)
+        vim.notify("Mdn: No definition found for label '" .. rldata.label .. "'. If you can confirm it exists, try writing the buf or parse definitions manually with ':Mdn misc populate_buf_reference_link_definitions'", vim.log.levels.ERROR)
         return
     end
 
@@ -825,7 +825,7 @@ function M.find_label_occurences(opts)
     local rldef = M.get_rl_definition(label, buf)
     if rldef == nil then
         if silent == false then
-            vim.notify("Mdn: No definition found for label '" .. label .. "'. If you can confirm it exists, try writing the buf or parse definitions manually with ':Mdn reference_link populate_buf_reference_link_definitions'", vim.log.levels.ERROR)
+            vim.notify("Mdn: No definition found for label '" .. label .. "'. If you can confirm it exists, try writing the buf or parse definitions manually with ':Mdn misc populate_buf_reference_link_definitions'", vim.log.levels.ERROR)
         end
 
         return
