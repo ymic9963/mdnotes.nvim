@@ -17,7 +17,7 @@ Mdnotes aims to improve the Markdown note-taking experience in Neovim, with mini
 
 All documentation is available with `:h mdnotes.txt`. Check out `:h mdnotes-tips` for some tips when writing notes in out-of-the-box Neovim, and `:h mdnotes-migrating` if migrating from a previous note-taking application. Execute `:checkhealth mdnotes` to ensure there are no problems with your plugin config and remember to create backups of your notes if executing any mass data-altering commands!
 
-Optional supplementary documentation to read before using is in [SUPPLEMENTARY.md](SUPPLEMENTARY.md). It provides information about the rationale behind certain design decisions, using LSPs, how mdnotes aims to format your notes, and testing.
+Optional supplementary documentation to read before using is in [SUPPLEMENTARY.md](SUPPLEMENTARY.md). It provides information about the rationale behind certain design decisions, using language servers, how mdnotes aims to format your notes, and testing.
 
 ## 🔥 Features
 For a complete descriptive feature list with their associated commands, please see [FEATURES.md](FEATURES.md).
