@@ -151,7 +151,7 @@ function M.view_buf_fragments()
     end
 
     local tdata = {}
-    tdata.contents = {{"Fragment Text", "GFM Style Fragment"}}
+    tdata.contents = {{"Fragment Text", "GFM Style Fragment"}, {"---", "---"}}
 
     for _, v in pairs(fragments) do
         table.insert(tdata.contents, {v.text, v.gfm})
