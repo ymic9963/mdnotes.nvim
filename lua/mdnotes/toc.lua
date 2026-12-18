@@ -206,24 +206,9 @@ function M.update(opts)
     return M.generate({ depth = tonumber(depth), write = write })
 end
 
----Browse the ToC in a location list. Uses gO if LSP is enabled.
+---Browse the ToC in a location list
 function M.browse()
-    if mdn.check_markdown_lsp_cur_buf() then
-        vim.api.nvim_feedkeys("gO", "n", true)
-
-        return
-    end
-
-    local pattern = "^\\#+ .+"
-    if vim.o.grepprg == "internal" then
-        pattern = pattern:gsub("+", "*")
-        pattern = "/" .. pattern .. "/"
-    else
-        pattern = "'" .. pattern .. "'"
-    end
-
-    vim.cmd.lgrep({args = {pattern, "%"}, mods = {emsg_silent = true}})
-    vim.cmd.lopen()
+    vim.api.nvim_feedkeys("gO", "n", true)
 end
 
 return M

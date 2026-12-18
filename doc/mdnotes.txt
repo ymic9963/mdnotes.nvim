@@ -2953,10 +2953,8 @@ toc.update({opts})					*mdnotes.toc.update()*
 
 toc.browse()						*mdnotes.toc.browse()*
 
-    Browse the ToC in a location list. Uses |gO| if LSP is enabled.
-
-    Return: ~
-    • (`nil`)
+    Browse the ToC in a location list. This function just calls |gO| so just
+    use |gO| lol.
 
 wikilink.parse({opts}) 					*mdnotes.wikilink.parse()*
 
