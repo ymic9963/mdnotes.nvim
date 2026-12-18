@@ -15,7 +15,9 @@ In most note-taking apps, the notes directory is designated within its options o
 Essentially the plugin treats a directory as a namespace, instead of using a vault model.
 
 ### Using Language Servers
-The main reason I started this project was dissatisfaction with Markdown language servers at the time, and I really wanted to use Neovim as my notes editor. Therefore, mdnotes is designed to work with Markdown language servers by trying to fill the gaps and to also complement their current functionality. Unfortunately, I don't think the Markdown language servers are there yet, so the default behaviour of the plugin is to have `prefer_lsp = false`. A language server is **not** necessary for using mdnotes.
+The main reason I started this project was dissatisfaction with Markdown language servers at the time, and I really wanted to use Neovim as my notes editor. Therefore, mdnotes is designed to work with Markdown language servers by trying to fill the gaps and to also complement their current functionality. Unfortunately, I don't think the Markdown language servers are there yet, so the default behaviour of the plugin is to have `prefer_lsp = false`.
+
+A language server is **not** necessary for using mdnotes especially if you only use it for insert mode completion of file fragments.
 
 Please see the table below for how mdnotes tries to work with language servers and Neovim itself.
 
@@ -29,8 +31,6 @@ Please see the table below for how mdnotes tries to work with language servers a
 |Opening WikiLinks               |Y (`:Mdn wikilink follow`)                   |Y (`:h vim.lsp.buf.definition()` or `CTRL-]`)              |Y (`:h gf`, needs .md extension in link, requires settings for Windows)|
  
  **Note:** Not all of the features of mdnotes are listed in this table, just the ones that are relevant to this section. Some language servers provide more than just the typical features and their documentation should also be referenced along with this table.
-
- Currently the only reason I personally have Markdown LSPs installed is for autocompletion of Markdown files and their fragments/sections. If a solution for this is implemented in mdnotes then I would not have a need for LSPs.
 
 ### Editing Tables
 Mdnotes tries to complement Neovim functionality to make editing tables as easy as possible. See the table below for what functions Neovim does and what functions are done by mdnotes.
