@@ -1324,4 +1324,72 @@ function M.remove_pointy_brackets(text)
     return text:gsub("[<>]?", "")
 end
 
+---Insert mode completion of file fragments in links with <C-R><C-M> by default
+function M.complete_fragment()
+    local buf = vim.api.nvim_get_current_buf()
+    local lnum = vim.fn.line(".")
+    local cur_col = vim.fn.col(".") - 1
+    local line = vim.api.nvim_buf_get_lines(buf, lnum - 1, lnum, false)[1]
+    local fragments = {}
+
+    line = line:sub(1, cur_col)
+
+    local me_tbl = {
+        wikilink = ".-%[%[(.*)",
+        inline_link = ".-%[.-%]%((.*)",
+        reference_link = ".+:%s?(.*)"
+    }
+
+    local path
+    local me
+    for k, v in pairs(me_tbl) do
+        if path == nil then
+            me = k
+            path = line:match(v)
+            if path == "" then
+                -- Means we are in current buffer
+                fragments = M.buf_fragments[buf]
+                break
+            end
+        end
+    end
+
+    -- If no fragments found the buffer must be loaded
+    if vim.tbl_isempty(fragments) then
+        local fullpath = vim.fs.joinpath(M.cwd, path)
+
+        if not vim.endswith(fullpath, ".md") then
+            fullpath = fullpath .. ".md"
+        end
+
+        if not uv.fs_stat(fullpath) then
+            vim.notify("Mdn: File '" .. fullpath .. "'not found", vim.log.levels.ERROR)
+            return
+        end
+
+        local temp_buf = vim.fn.bufadd(fullpath)
+        if vim.api.nvim_buf_is_loaded(temp_buf) == false then
+            vim.fn.bufload(temp_buf)
+        end
+
+        M.populate_buf_fragments(temp_buf)
+        fragments = M.buf_fragments[temp_buf]
+    end
+
+    if vim.tbl_isempty(fragments) then
+        return
+    end
+
+    local frag_list = {}
+    for _, v in ipairs(fragments) do
+        if me == "wikilink" then
+            table.insert(frag_list, "#" .. v.text)
+        elseif me == "inline_link" or me == "reference_link" then
+            table.insert(frag_list, "#" .. v.gfm)
+        end
+    end
+
+    vim.fn.complete(cur_col + 1, frag_list)
+end
+
 return M

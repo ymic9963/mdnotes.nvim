@@ -35,6 +35,7 @@ For a complete descriptive feature list with their associated commands, please s
 - Navigate to index file or dynamic journal files with auto-inserting journal entries
 - Sequential Markdown buffer history
 - Heading navigation
+- Insert mode completion of file fragments in links
 - Outliner mode
 - View statistics of current buffer
 - Uses wildmenu command line completion for a variety of commands
@@ -144,6 +145,7 @@ vim.keymap.set({"v", "n"}, "<leader>mi", ":Mdn formatting emphasis_toggle<CR>", 
 vim.keymap.set({"v", "n"}, "<leader>mt", ":Mdn list task_list_toggle<CR>", { buffer = true, desc = "Toggle task list status" })
 vim.keymap.set("n", "<leader>mp", ":Mdn heading previous<CR>", { buffer = true, desc = "Go to previous Markdown heading" })
 vim.keymap.set("n", "<leader>mn", ":Mdn heading next<CR>", { buffer = true, desc = "Go to next Markdown heading" })
+vim.keymap.set("i", "<C-R><C-M>", function() mdn().complete_fragment() end, { buffer = true, desc = "Autocomplete file fragments" })
 ```
 ### 👩‍💻 Optional Settings
 Place these settings in your `<Neovim config path>/after/ftplugin/markdown.lua` file so that they are Markdown-specific. 

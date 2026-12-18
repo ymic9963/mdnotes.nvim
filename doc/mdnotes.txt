@@ -1259,6 +1259,20 @@ remove_pointy_brackets({text})				*mdnotes.remove_pointy_brackets()*
     Return: ~
     • (`string`)
 
+complete_fragment()					*mdnotes.complete_fragment()*
+
+    Insert mode completion of file fragments in links with <C-R><C-M> by
+    default. Works on WikiLinks, inline links, and reference links. Also
+    provides completion for the current buffer's fragments if the destination
+    in the link is empty. e.g. `[[]]` or `[link]()`.
+
+    If you don't like the default keymaps then you can remap it like this,
+>lua
+    vim.keymap.set("i", keys here, function() Mdn.complete_fragment() end, { buffer = true, desc = "Autocomplete file fragments" })
+<
+    Note: This function only executes completion in |Insert-mode| because of
+    |complete()|.
+
 assets.get_assets_folder_name()				*mdnotes.assets.get_assets_folder_name()*
 
     Resolve the assets path from |mdnotes-assets_path|.
