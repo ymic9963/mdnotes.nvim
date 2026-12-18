@@ -1128,8 +1128,8 @@ get_buf_from_buf_list({bufname}) 			*mdnotes.get_buf_from_buf_list()*
 
 statistics({opts})					*mdnotes.statistics()*
 
-    Return statistics for {buf}. Uses |wordcount()| internally alond with
-    |mdnotes.scan_lines()|.
+    Return statistics for {buf}. Uses |wordcount()| internally along with
+    |mdnotes.parse_lines()| with regex patterns.
 
     Parameters: ~
     • {pattern}  (`MdnPattern`)
@@ -3643,102 +3643,106 @@ Import a CSV file as a Markdown table,
 Remove the Markdown formatting in the selected lines (|linewise-visual|),
 >lua
     local function unformat_lines(buf, startl, endl)
-	buf = buf or vim.api.nvim_get_current_buf()
-	startl = startl or vim.fn.getpos("'<")[2]
-	endl = endl or vim.fn.getpos("'>")[2]
+	    buf = buf or vim.api.nvim_get_current_buf()
+	    startl = startl or vim.fn.getpos("'<")[2]
+	    endl = endl or vim.fn.getpos("'>")[2]
 
-	local multi_line_patterns = {
-	    Mdn.patterns.heading,
-	    Mdn.patterns.ordered_list,
-	    Mdn.patterns.unordered_list,
-	}
+	    local multi_line_patterns = {
+		Mdn.patterns.heading,
+		Mdn.patterns.ordered_list,
+		Mdn.patterns.unordered_list,
+	    }
 
-	local format_patterns = {
-	    Mdn.patterns.strong,
-	    Mdn.patterns.emphasis,
-	    Mdn.patterns.strikethrough,
-	    Mdn.patterns.inline_code,
-	    Mdn.patterns.autolink,
-	}
+	    local format_patterns = {
+		strong = Mdn.patterns.strong,
+		emphasis = Mdn.patterns.emphasis,
+		strikethrough = Mdn.patterns.strikethrough,
+		inline_code = Mdn.patterns.inline_code,
+		autolink = Mdn.patterns.autolink,
+	    }
 
-	-- Remove footnote references
-	local fn_parsed = Mdn.footnote.parse_lines({location = {startl = startl, endl = endl}})
-	if fn_parsed ~= nil then
-	    table.sort(fn_parsed, function(a, b) return a.col_start > b.col_start end)
-	    for _, v in ipairs(fn_parsed) do
-		vim.api.nvim_buf_set_text(v.buf, v.lnum - 1, v.col_start - 1, v.lnum - 1, v.col_end - 1, {})
+	    -- Remove footnote references
+	    local fn_parsed = Mdn.footnote.parse_lines({location = {startl = startl, endl = endl}})
+	    if fn_parsed ~= nil then
+		table.sort(fn_parsed, function(a, b) return a.col_start > b.col_start end)
+		for _, v in ipairs(fn_parsed) do
+		    vim.api.nvim_buf_set_text(v.buf, v.lnum - 1, v.col_start - 1, v.lnum - 1, v.col_end - 1, {})
+		end
+	    end
+
+	    -- Remove inline links
+	    local il_parsed = Mdn.inline_link.parse_lines({location = {startl = startl, endl = endl}})
+	    if il_parsed ~= nil then
+		table.sort(il_parsed, function(a, b) return a.col_start > b.col_start end)
+		for _, v in ipairs(il_parsed) do
+		    vim.api.nvim_buf_set_text(v.buf, v.lnum - 1, v.col_start - 1, v.lnum - 1, v.col_end - 1, {v.text})
+		end
+	    end
+
+	    -- Remove reference links
+	    local rl_parsed = Mdn.reference_link.parse_lines({location = {startl = startl, endl = endl}})
+	    if rl_parsed ~= nil then
+		table.sort(rl_parsed, function(a, b) return a.col_start > b.col_start end)
+		for _, v in ipairs(rl_parsed) do
+		    vim.api.nvim_buf_set_text(v.buf, v.lnum - 1, v.col_start - 1, v.lnum - 1, v.col_end - 1, {v.text})
+		end
+	    end
+
+	    -- Remove WikiLinks
+	    local wl_parsed = Mdn.wikilink.parse_lines({location = {startl = startl, endl = endl}})
+	    if wl_parsed ~= nil then
+		table.sort(wl_parsed, function(a, b) return a.col_start > b.col_start end)
+		for _, v in ipairs(wl_parsed) do
+		    vim.api.nvim_buf_set_text(v.buf, v.lnum - 1, v.col_start - 1, v.lnum - 1, v.col_end - 1, {v.file})
+		end
+	    end
+
+	    -- Remove format patterns
+	for k, p in pairs(format_patterns) do
+	    local scan_tbl = {}
+	    for lnum = startl, endl do
+		local valid, pos_tbl = Mdn.check_inline_markdown_syntax_re(p, {entire_line = true, location = {lnum = lnum, buf = buf}})
+		if valid == true then
+		    table.insert(scan_tbl, pos_tbl)
+		end
+	    end
+	    scan_tbl = vim.iter(scan_tbl):flatten():totable()
+	    if not vim.tbl_isempty(scan_tbl) then
+		for _, v in ipairs(scan_tbl) do
+		    Mdn.formatting.delete_format_re(k, { location = {
+			col_start = v.col_start,
+			col_end = v.col_end,
+			lnum = v.lnum,
+		    }, move_cursor = false })
+		end
 	    end
 	end
 
-	-- Remove inline links
-	local il_parsed = Mdn.inline_link.parse_lines({location = {startl = startl, endl = endl}})
-	if il_parsed ~= nil then
-	    table.sort(il_parsed, function(a, b) return a.col_start > b.col_start end)
-	    for _, v in ipairs(il_parsed) do
-		vim.api.nvim_buf_set_text(v.buf, v.lnum - 1, v.col_start - 1, v.lnum - 1, v.col_end - 1, {v.text})
-	    end
-	end
+	    local lines = vim.api.nvim_buf_get_lines(buf, startl - 1, endl, false)
 
-	-- Remove reference links
-	local rl_parsed = Mdn.reference_link.parse_lines({location = {startl = startl, endl = endl}})
-	if rl_parsed ~= nil then
-	    table.sort(rl_parsed, function(a, b) return a.col_start > b.col_start end)
-	    for _, v in ipairs(rl_parsed) do
-		vim.api.nvim_buf_set_text(v.buf, v.lnum - 1, v.col_start - 1, v.lnum - 1, v.col_end - 1, {v.text})
+	    -- Remove certain characters
+	    for _, line in ipairs(lines) do
+		line = line:gsub("[^%d%a%p ]+", "")
 	    end
-	end
 
-	-- Remove WikiLinks
-	local wl_parsed = Mdn.wikilink.parse_lines({location = {startl = startl, endl = endl}})
-	if wl_parsed ~= nil then
-	    table.sort(wl_parsed, function(a, b) return a.col_start > b.col_start end)
-	    for _, v in ipairs(wl_parsed) do
-		vim.api.nvim_buf_set_text(v.buf, v.lnum - 1, v.col_start - 1, v.lnum - 1, v.col_end - 1, {v.file})
-	    end
-	end
-
-	-- Remove format patterns
-	for _, pattern in ipairs(format_patterns) do
-	    local scan_lines = Mdn.scan_lines(pattern, {location = {startl = startl, endl = endl}})
-	    if scan_lines ~= nil then
-		for _, v in ipairs(scan_lines) do
-		    local lnum = v.lnum
-		    for _, cols in ipairs(v.cols) do
-			Mdn.formatting.delete_format(pattern, { location = {
-			    col_start = cols[1],
-			    col_end = cols[2],
-			    lnum = lnum,
-			}, move_cursor = false })
+	    -- Rest of the patterns
+	    for i, line in ipairs(lines) do
+		for _, pattern in ipairs(multi_line_patterns) do
+		    if pattern == Mdn.patterns.heading then
+			local _, heading_text = line:match(pattern)
+			if heading_text then line = heading_text end
+		    elseif pattern == Mdn.patterns.ordered_list then
+			local _, _, _, ol_text = line:match(pattern)
+			if ol_text then line = ol_text:gsub(Mdn.patterns.task, "") end
+		    elseif pattern == Mdn.patterns.unordered_list then
+			local _, _, ul_text = line:match(pattern)
+			if ul_text then line = ul_text:gsub(Mdn.patterns.task, "") end
 		    end
+		    lines[i] = line
 		end
 	    end
-	end
 
-	local lines = vim.api.nvim_buf_get_lines(buf, startl - 1, endl, false)
-
-	-- Remove certain characters
-	for _, line in ipairs(lines) do
-	    line = line:gsub("[^%d%a%p ]+", "")
-	end
-
-	-- Rest of the patterns
-	for i, line in ipairs(lines) do
-	    for _, pattern in ipairs(multi_line_patterns) do
-		if pattern == Mdn.patterns.heading then
-		    local _, heading_text = line:match(pattern)
-		    if heading_text then line = heading_text end
-		elseif pattern == Mdn.patterns.ordered_list then
-		    local _, _, _, ol_text = line:match(pattern)
-		    if ol_text then line = ol_text:gsub(Mdn.patterns.task, "") end
-		elseif pattern == Mdn.patterns.unordered_list then
-		    local _, _, ul_text = line:match(pattern)
-		    if ul_text then line = ul_text:gsub(Mdn.patterns.task, "") end
-		end
-		lines[i] = line
-	    end
-	end
-
-	vim.api.nvim_buf_set_lines(buf, startl - 1, endl, false, lines)
+	    vim.api.nvim_buf_set_lines(buf, startl - 1, endl, false, lines)
     end
 <
 Sort reference link definitions by order of appearance at the end of the
