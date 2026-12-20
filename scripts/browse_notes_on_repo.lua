@@ -19,25 +19,27 @@ if not path or not new_path then
     return
 end
 
-if vim.fn.isdirectory(new_path) == 0 then
-    vim.uv.fs_mkdir(new_path, tonumber('777', 8))
-end
-
 local mdn_path = "mdnotes.nvim"
 vim.cmd('set rtp+=' .. mdn_path)
 
 local mdn = require('mdnotes')
 mdn.setup()
 
-local files = mdn.get_files_in_dir(path, {extension = ".md", hidden = false, fs_type = "file"})
-for _, file in ipairs(files) do
-    local file_path = vim.fs.joinpath(path, file)
-    local new_file_path = vim.fs.joinpath(new_path, file)
-    local success, err = vim.uv.fs_copyfile(file_path, new_file_path)
-    if not success then
-        vim.print(err)
-    else
-        vim.print("Copied '" .. file .. "' to '" .. new_path .. "'")
+if vim.fn.isdirectory(new_path) == 0 then
+    vim.uv.fs_mkdir(new_path, tonumber('777', 8))
+end
+
+if path ~= new_path then
+    local files = mdn.get_files_in_dir(path, {extension = ".md", hidden = false, fs_type = "file"})
+    for _, file in ipairs(files) do
+        local file_path = vim.fs.joinpath(path, file)
+        local new_file_path = vim.fs.joinpath(new_path, file)
+        local success, err = vim.uv.fs_copyfile(file_path, new_file_path)
+        if not success then
+            vim.print(err)
+        else
+            vim.print("Copied '" .. file .. "' to '" .. new_path .. "'")
+        end
     end
 end
 
