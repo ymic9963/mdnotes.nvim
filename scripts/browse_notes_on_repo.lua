@@ -23,7 +23,7 @@ if vim.fn.isdirectory(new_path) == 0 then
     vim.uv.fs_mkdir(new_path, tonumber('777', 8))
 end
 
-local mdn_path = "."
+local mdn_path = "mdnotes.nvim"
 vim.cmd('set rtp+=' .. mdn_path)
 
 local mdn = require('mdnotes')
