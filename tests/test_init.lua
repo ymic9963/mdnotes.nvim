@@ -263,12 +263,12 @@ T['get_text_in_pattern()'] = function()
     })
 end
 
-T['get_files_in_cwd()'] = function()
+T['get_files_in_dir()'] = function()
     child.cmd([[edit tests/test-data/files/file7.md]])
     local ret = child.lua([[
     Mdn.set_cwd()
     Mdn.get_garbage_dir()
-    return Mdn.get_files_in_cwd({ extension = ".md" })
+    return Mdn.get_files_in_dir(Mdn.cwd, { extension = ".md" })
     ]])
     eq(ret, {
         "file1.md",
@@ -283,7 +283,7 @@ T['get_files_in_cwd()'] = function()
     })
 
     ret = child.lua([[
-    return Mdn.get_files_in_cwd({ hidden = false, fs_type = "directory"})
+    return Mdn.get_files_in_dir(Mdn.cwd, { hidden = false, fs_type = "directory"})
     ]])
     eq(ret, {
         "assets",
@@ -292,14 +292,14 @@ T['get_files_in_cwd()'] = function()
     })
 
     ret = child.lua([[
-    return Mdn.get_files_in_cwd({ extension = ".md", hidden = false, fs_type = "file", pattern = "^.*7.*"})
+    return Mdn.get_files_in_dir(Mdn.cwd, { extension = ".md", hidden = false, fs_type = "file", pattern = "^.*7.*"})
     ]])
     eq(ret, {
         "file7.md"
     })
 
     ret = child.lua([[
-    return Mdn.get_files_in_cwd({ hidden = true })
+    return Mdn.get_files_in_dir(Mdn.cwd, { hidden = true })
     ]])
     eq(ret, {
         ".hidden.md",

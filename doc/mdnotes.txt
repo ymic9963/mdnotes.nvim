@@ -1049,12 +1049,13 @@ open_containing_folder() 				*mdnotes.open_containing_folder()*
 
     Open the folder that contains the currently opened buffer.
 
-get_files_in_cwd({opts}) 				*mdnotes.get_files_in_cwd()*
+get_files_in_dir({dir}, {opts}) 				*mdnotes.get_files_in_dir()*
 
-    Get a list of the files in the |mdnotes.cwd|. Uses |vim.fs.dir()|
+    Get a list of the files in {dir}. Uses |vim.fs.dir()|
     internally so some options for it are exposed in the {opts} table.
 
     Parameters: ~
+    • {dir}  (`string`)
     • {opts}  (`table?`) Optional parameters:
               • {extension} (`string?`)
 		specify extension e.g. `.md`, can also speficy `.*` for all
@@ -2500,7 +2501,7 @@ reference_link.open({opts})				*mdnotes.reference_link.open()*
 
 reference_link.convert_to_inline({opts})		*mdnotes.reference_link.convert_to_inline()*
 
-    Convert a reference link to an inline link.
+    Convert a reference link to an inline link with its definition.
 
     Parameters: ~
     • {opts}  (`table?`) Optional parameters:
@@ -3302,9 +3303,9 @@ MdnAutocmdsConfig	 				*mdnotes.MdnAutocmdsConfig*
     • {populate_buf_reference_link_definitions} (`boolean`) |mdnotes.reference_link.populate_buf_reference_link_definitions()| autocmd for reference links
     • {populate_buf_footnotes} (`boolean`) |mdnotes.footnote.populate_buf_footnotes()| autocmd for footnotes
 
-MdnGetFilesInCwdOpts 					*mdnotes.MdnGetFilesInCwdOpts*
+MdnGetFilesInDirOpts 					*mdnotes.MdnGetFilesInDirOpts*
 
-    Class for |mdnotes.get_files_in_cwd()|.
+    Class for |mdnotes.get_files_in_dir()|.
 
     Fields: ~
     • {extension} (`string?`) Specify extension e.g. `".md"`. Use `".*"` for all file extensions
@@ -3312,13 +3313,6 @@ MdnGetFilesInCwdOpts 					*mdnotes.MdnGetFilesInCwdOpts*
     • {fs_type} (`'"file"'|'"directory"'|'"link"'|'"fifo"'|'"socket"'|'"char"'|'"block"'|'"unknown"'|'"all"'?`)
       Specify type from vim.fs.dir() return
     • {pattern} (`string?`) Lua pattern for names containing pattern
-
-MdnScanLines 						*mdnotes.MdnScanLines*
-    Class for |mdnotes.get_files_in_cwd()|.
-
-    Fields: ~
-    • {lnum} (`number`) Line number of specified pattern
-    • {cols} (`table<number, number>`) Table containing start and end columns of specified pattern
 
 MdnFormattingOpts 					*mdnotes.MdnFormattingOpts*
 
@@ -3538,7 +3532,7 @@ table based on the file's worcount.
     local function create_word_counts_tbl()
 	local scratch_buf = vim.api.nvim_create_buf(true, true)
 	local tdata = Mdn.table.create(2 ,2 ,{ buffer = scratch_buf, lnum = 1, write = false })
-	local files = Mdn.get_files_in_cwd({ extension = ".md" })
+	local files = Mdn.get_files_in_dir(Mdn.cwd, { extension = ".md" })
 
 	tdata.contents[1][1] = "File name"
 	tdata.contents[1][2] = "Word count"

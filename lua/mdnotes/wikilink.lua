@@ -644,7 +644,7 @@ function M.get_orphans(opts)
     local orphans = {}
     local tempqf_list = vim.fn.getqflist()
     local count = 0
-    local files_cwd = mdn.get_files_in_cwd({ extension = ".md", hidden = false, fs_type = "file" })
+    local files_cwd = mdn.get_files_in_dir(mdn.cwd, { extension = ".md", hidden = false, fs_type = "file" })
     local buf = vim.api.nvim_get_current_buf()
 
     local progress = {
@@ -794,7 +794,7 @@ function M.parse_lines_ts(opts)
     return mdn.parse_lines_ts("wikilink", _opts)
 end
 
----Convert an inline link to a reference link with its definition
+---Convert a WikiLink to an inline link
 ---@param opts {move_cursor: boolean?, location: MdnInLineLocation}?
 ---@return MdnInlineLinkData?
 function M.convert_to_inline(opts)
@@ -813,17 +813,23 @@ function M.convert_to_inline(opts)
         text = vim.fs.basename(text)
     end
 
+    local destination = wldata.file
+    if wldata.fragment ~= "" then
+        destination = wldata.file .. "#" .. wldata.fragment
+    end
+
     local ildata = {
         img_char = "",
         text = text,
-        destination = wldata.file .. "#" .. wldata.fragment,
+        destination = destination,
         title = "",
         col_start = wldata.col_start,
         col_end = wldata.col_start + #wldata.file + #wldata.file + #wldata.fragment + 4,
         buf = wldata.buf
     }
+    ildata.raw = il.get_il_from_obj(ildata)
 
-    vim.api.nvim_buf_set_text(wldata.buf, wldata.lnum - 1, wldata.col_start - 1, wldata.lnum - 1, wldata.col_end - 1, {il.get_il_from_obj(ildata)})
+    vim.api.nvim_buf_set_text(wldata.buf, wldata.lnum - 1, wldata.col_start - 1, wldata.lnum - 1, wldata.col_end - 1, {ildata.raw})
 
     if move_cursor == true then
         vim.cmd.buffer(wldata.buf)

@@ -186,4 +186,4 @@ I wanted to make a more Neovim-centric Markdown notes plugin that tries to work 
 - [neowiki.nvim](https://github.com/echaya/neowiki.nvim)
 - [vim-markdown-toc](https://github.com/mzlogin/vim-markdown-toc)
 - [vim-table-mode](https://github.com/dhruvasagar/vim-table-mode)
- 
+

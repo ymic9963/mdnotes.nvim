@@ -695,10 +695,12 @@ end
 ---@field fs_type '"file"'|'"directory"'|'"link"'|'"fifo"'|'"socket"'|'"char"'|'"block"'|'"unknown"'|'"all"'? Specify type from vim.fs.dir() return
 ---@field pattern string? Lua pattern for names containing pattern
 
----Get the files in the cwd
+---Get the files in dir
+---@param dir string 
 ---@param opts MdnGetFilesInCwdOpts?
 ---@return table<string> files Table with file names
-function M.get_files_in_cwd(opts)
+function M.get_files_in_dir(dir, opts)
+    vim.validate("dir", dir, "string")
     vim.validate("opts", opts, "table", true)
     opts = opts or {}
 
@@ -717,7 +719,7 @@ function M.get_files_in_cwd(opts)
 
     local hidden = opts.hidden or false
 
-    for name, type in vim.fs.dir(M.cwd) do
+    for name, type in vim.fs.dir(dir) do
         table.insert(files, name)
 
         if opts.extension ~= nil then
