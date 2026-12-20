@@ -58,20 +58,25 @@ for _, file in ipairs(new_files) do
     end)
 
     if not vim.tbl_isempty(parsed_tbl) then
+        -- Converting changes the original position so convert
+        -- from the end of the line backwards by sorting
+        table.sort(parsed_tbl, function (a, b)
+            return a.col_start > b.col_start
+        end)
         for _, v in ipairs(parsed_tbl) do
             local il = wl.convert_to_inline({
                 move_cursor = false,
                 location = {
                     buf = v.buf,
                     lnum = v.lnum,
-                    col_start = v.col_start + 1, -- +1 because WikiLinks get recognised as shortcut links
+                    col_start = v.col_start + 2, -- +1 because WikiLinks get recognised as shortcut links
                     col_end = v.col_end
                 }
             })
             if il ~= nil then
-                vim.print(file .. ":" .. v.raw .. ":" .. v.lnum .. " => " .. il.raw)
+                vim.print(file .. ":" .. v.raw .. ":" .. v.lnum .. ":" .. v.col_start .. " => " .. il.raw)
             else
-                vim.print("ERROR: " .. file .. ":" .. v.raw .. ":" .. v.lnum)
+                vim.print("ERROR: " .. file .. ":" .. v.raw .. ":" .. v.lnum .. ":" .. v.col_start)
             end
         end
 
