@@ -262,7 +262,7 @@ T['create()'] = function()
         "Used for wikilink.create()",
         "",
         "[[uniquename]]",
-        "text before [[uniquename]]",
+        "text before [[uniquename]] text after",
         "[[uniquename]]",
     })
 
@@ -271,7 +271,7 @@ T['create()'] = function()
         "Used for wikilink.create()",
         "",
         "[[uniquename]]",
-        "text before [[uniquename]]",
+        "text before [[uniquename]] text after",
         "uniquename",
     })
     child.lua([[Mdn.wikilink.create()]])
@@ -281,7 +281,7 @@ T['create()'] = function()
         "Used for wikilink.create()",
         "",
         "[[uniquename]]",
-        "text before [[uniquename]]",
+        "text before [[uniquename]] text after",
         "[[uniquename]]",
     })
 end

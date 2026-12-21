@@ -470,7 +470,7 @@ function M.create(opts)
 
         -- Some external tools don't provide end_col
         if v.end_col == 0 then
-            v.end_col = v.col + #text
+            v.end_col = v.col + #text - 1
         end
 
         -- Ignore text in headings

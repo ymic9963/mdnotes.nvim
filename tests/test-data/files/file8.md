@@ -2,5 +2,5 @@
 Used for wikilink.create()
 
 uniquename
-text before uniquename
+text before uniquename text after
 uniquename
