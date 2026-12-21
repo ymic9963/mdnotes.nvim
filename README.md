@@ -111,7 +111,6 @@ I've specified below some recommended plugins, keymaps, and optional settings fo
 
 ### 🔌 Plugins
 For the best Neovim Markdown note-taking experience, I've listed some other projects to optionally install alongside mdnotes,
-- [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) with the `markdown` and `markdown_inline` parsers
 - In-Neovim Previewer for Markdown files (both are excellent),
     - [markview.nvim](https://github.com/OXY2DEV/markview.nvim)
     - [render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim)
@@ -126,6 +125,7 @@ For the best Neovim Markdown note-taking experience, I've listed some other proj
     - [academic.nvim](https://github.com/ficd0/academic.nvim) - academic English dictionary
     - [vim-dirtytalk](https://github.com/psliwka/vim-dirtytalk) - programmers dictionary
 - [VimTeX](https://github.com/lervag/vimtex) for writing advanced LaTeX equations e.g. $2 + 2 = 5$
+- Markdown treesitter parsers (`markdown` and `markdown_inline`) should already be shipped with your Neovim installation
 
 Check out some [Other Cool Markdown-related Plugins](#-other-cool-markdown-related-plugins) that you may want to use alongside (or instead of) mdnotes.
 
