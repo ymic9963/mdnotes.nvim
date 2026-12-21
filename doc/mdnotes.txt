@@ -838,6 +838,21 @@ to write the buffers if any command changes buffer contents.
    Access the user defined commands. See |mdnotes-user_commands|.
 
 ==============================================================================
+INSERT COMPLETION 					*mdnotes-insert-completion*
+
+Mdnotes implements insert mode completion of file fragments in links
+with <C-R><C-M> with default keymappings set. Works on WikiLinks, inline
+links, and reference links. Also provides completion for the current
+buffer's fragments if the destination in the link is empty. e.g. `[[]]` or
+`[link]()`. Function called for this is |mdnotes.complete_fragment()|.
+
+Use this feature with Neovim's |i_CTRL-X_CTRL-F| and you can have Markdown
+file and fragment auto-completion, without any language server installed.
+
+Note: This function only executes completion in |Insert-mode| because of
+|complete()|.
+
+==============================================================================
 PICKERS                                         	*mdnotes-pickers*
 
 Mdnotes supports all pickers that have the capability of overriding
@@ -1263,13 +1278,7 @@ remove_pointy_brackets({text})				*mdnotes.remove_pointy_brackets()*
 
 complete_fragment()					*mdnotes.complete_fragment()*
 
-    Insert mode completion of file fragments in links with <C-R><C-M> by
-    default. Works on WikiLinks, inline links, and reference links. Also
-    provides completion for the current buffer's fragments if the destination
-    in the link is empty. e.g. `[[]]` or `[link]()`.
-
-    Note: This function only executes completion in |Insert-mode| because of
-    |complete()|.
+    Called for |mdnotes-insert-completion|.
 
 assets.get_assets_folder_name()				*mdnotes.assets.get_assets_folder_name()*
 
@@ -3493,6 +3502,9 @@ in your config,
 >lua
    _G.Mdn = nil 
 <
+If making changes to any buffers through the API, you must ensure the buffer
+is loaded with |bufload()|.
+
 							*mdnotes-api-examples*
 Some examples are listed below for using the API in different scenarios. If
 you want to use these as functions within the `Mdn` namespace then you would
@@ -3890,6 +3902,8 @@ called,
 <
 but you can also call it as `:find **` and when you press `<Tab>`, it will autocomplete with
 the directories.
+
+Another method for this can be found in |fuzzy-file-picker|.
 
 							*mdnotes-indenting*
 To indent in INSERT mode use |i_CTRL+T| and |i_CTRL+D| and to indent in NORMAL mode

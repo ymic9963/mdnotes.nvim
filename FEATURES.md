@@ -92,7 +92,7 @@ All the features of `mdnotes` and their associated commands are listed and categ
 - See `:h mdnotes-wikilink-graphs` for a starter Python script for creating a node graph to visualise your WikiLinks.
 - View statistics of current buffer with `:Mdn misc statistics` which shows number of bytes, characters, words, lines, inline links, reference links, footnotes, WikiLinks, and headings.
 - View current buffer headings/fragments alongside their GFM-style equivalent with `:Mdn heading view_buf_fragments`.
-- Insert mode completion of file fragments in links with `<C-R><C-M>` if the default keymaps are enabled.
+- Insert mode completion of file fragments in links with `<C-R><C-M>` if the default keymaps are enabled. See `:h mdnotes-insert-completion`.
 - Supports pickers that override `:h vim.ui.select()`, see `:h mdnotes-pickers`. Currently supports mini.pick, snacks.picker, telescope, and fzf-lua.
 - Exposes most internal functions to provide an API as to allow an extensible note-taking experience. See `:h mdnotes-api` for function documentation and `:h mdnotes-api-examples` for example usage.
 - Use mdnotes with a CI workflow to leverage Neovim's treesitter integration to modify your notes on push. See `:h mdnotes-ci`.

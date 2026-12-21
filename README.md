@@ -35,7 +35,7 @@ For a complete descriptive feature list with their associated commands, please s
 - Navigate to index file or dynamic journal files with auto-inserting journal entries
 - Sequential Markdown buffer history
 - Heading navigation
-- Insert mode completion of file fragments in links
+- Insert mode completion of file fragments in links (`:h mdnotes-insert-completion`)
 - Outliner mode
 - View statistics of current buffer
 - Uses wildmenu command line completion for a variety of commands
