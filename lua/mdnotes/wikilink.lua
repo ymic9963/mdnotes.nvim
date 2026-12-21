@@ -482,6 +482,10 @@ function M.create(opts)
                 col_end = v.end_col
             }
 
+            if vim.fn.has("win32") == 0 then
+                locopts.col_end = locopts.col_end - 1
+            end
+
             vim.api.nvim_buf_call(locopts.buf, function()
                 local wl = M.parse({ location = locopts })
                 if wl == nil or (wl.lnum ~= v.lnum and wl.raw:sub(3, -3) == v.text) then
