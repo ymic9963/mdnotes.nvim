@@ -45,6 +45,7 @@ T['parse()']['impl'] = function(suffix)
         "[test][]",
         "",
         "[test]",
+        "text before [test]",
         "[^test]",
         "",
         "[mdnotes]: https://github.com/ymic9963/mdnotes.nvim",
@@ -95,11 +96,25 @@ T['parse()']['impl'] = function(suffix)
         type = "shortcut"
     })
 
-    child.fn.cursor(14,2)
+    child.fn.cursor(14,13)
+    ret = child.lua([[ return Mdn.reference_link.parse]] .. suffix .. [[() ]])
+    eq(ret, {
+        text = "test",
+        label = "test",
+        buf = 2,
+        lnum = 14,
+        col_start = 13,
+        col_end = 19,
+        cur_col = 13,
+        raw = "[test]",
+        type = "shortcut"
+    })
+
+    child.fn.cursor(15,2)
     ret = child.lua([[ return Mdn.reference_link.parse]] .. suffix .. [[() ]])
     eq(ret, vim.NIL)
 
-    child.fn.cursor(16,2)
+    child.fn.cursor(17,2)
     ret = child.lua([[ return Mdn.reference_link.parse]] .. suffix .. [[() ]])
     eq(ret, vim.NIL)
 end
@@ -318,17 +333,26 @@ T['delete()'] = function()
     local lines = {
         "[neovim][]",
         "[test][neovim]",
+        "[test]",
+        "text before [test][neovim]",
+        "text before [test]",
     }
     create_md_buffer(child, lines)
 
     child.lua([[
     Mdn.reference_link.delete({location = {lnum = 1}})
     Mdn.reference_link.delete({location = {lnum = 2}})
+    Mdn.reference_link.delete({location = {lnum = 3}})
+    Mdn.reference_link.delete({location = {lnum = 4, col_start = 13}})
+    Mdn.reference_link.delete({location = {lnum = 5, col_start = 13}})
     ]])
     lines = child.api.nvim_buf_get_lines(0, 0, -1, false)
     eq(lines, {
         "neovim",
-        "test"
+        "test",
+        "test",
+        "text before test",
+        "text before test",
     })
 end
 

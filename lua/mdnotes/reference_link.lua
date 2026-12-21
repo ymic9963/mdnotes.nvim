@@ -79,11 +79,8 @@ function M.parse_re(opts)
         type = "collapsed"
     elseif text == nil and label == nil then
         -- If it cannot find the text or the label try to see if it is a shortcut link
-        local col_start, shortcut_rl, col_end = reference_link:match(patterns.reference_link_shortcut)
+        local _, shortcut_rl, _ = reference_link:match(patterns.reference_link_shortcut)
         if shortcut_rl then
-            txtdata.col_start = col_start
-            txtdata.col_start = col_start
-            txtdata.col_end = col_end
             text = reference_link:match(patterns.text)
             label = text
             type = "shortcut"
