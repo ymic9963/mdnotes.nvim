@@ -849,6 +849,9 @@ buffer's fragments if the destination in the link is empty. e.g. `[[]]` or
 Use this feature with Neovim's |i_CTRL-X_CTRL-F| and you can have Markdown
 file and fragment auto-completion, without any language server installed.
 
+For reference/inline links, the fragments are in GFM format, and for
+WikiLinks they are given as is.
+
 Note: This function only executes completion in |Insert-mode| because of
 |complete()|.
 
