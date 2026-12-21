@@ -43,6 +43,7 @@ For a complete descriptive feature list with their associated commands, please s
 - Supports multiple pickers (`:h mdnotes-pickers`)
 - Treesitter support
 - Most internal functions are exposed as an API for extensibility (`:h mdnotes-api`)
+- CI workflow integration (`:h mdnotes-ci`)
 
 ## 👽 Setup
 Supports Neovim 0.12 or later.

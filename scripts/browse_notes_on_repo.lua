@@ -1,3 +1,14 @@
+--[[
+--
+--Lua script that utilised the mdnotes API to convert WikiLinks to inline links
+--
+--This is useful for browsing your notes on a git repository host like GitHub where
+--WikiLinks are not supported in their Markdown parser.
+--
+--See :h mdnotes-ci for a CI workflow example using this script
+--
+--]]
+
 local path, new_path
 
 local arg_str = arg[1]

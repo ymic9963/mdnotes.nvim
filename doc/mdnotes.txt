@@ -3971,4 +3971,69 @@ script inside your notes folder,
     nx.draw(G, pos, with_labels = True, node_size = node_sizes)
     plt.show()
 <
+==============================================================================
+CI WORKFLOW 					*mdnotes-ci*
+
+You can use mdnotes within a CI workflow to do modifications to your Markdown
+files, leveraging Neovim's Markdown treesitter integration. Since July 2023
+Neovim ships with the required Markdown parsers so you can simply use the
+Neovim action and execute any script that uses mdnotes.
+
+The example below uses the script provided in `scripts/browse_notes_on_repo.lua`
+to convert all WikiLinks in a directory of Markdown files to inline links. The
+reason you would want this is that usually git repository hosts like GitHub
+don't support WikiLinks in Markdown files. Therefore, if you convert them to
+inline links, you can browse your notes using GitHub's Markdown renderer
+without any external tools like Quartz. The example modifies the current
+repository, and uploads all files to a new branch named `browse`.
+>yaml
+    name: Generate browsable notes
+
+    on:
+      push:
+	branches: 
+	  - main
+      workflow_dispatch:
+
+    permissions:
+      contents: write
+
+    jobs:
+      generate:
+	runs-on: ubuntu-latest
+
+	steps:
+	  - name: Checkout repository
+	    uses: actions/checkout@v4
+	    with:
+	      ref: main
+
+	  - uses: rhysd/action-setup-vim@v1
+	    with:
+	      neovim: true
+	      version: nightly
+
+	  - name: Clone mdnotes.nvim
+	    run: |
+	      git clone --filter=blob:none https://github.com/ymic9963/mdnotes.nvim
+
+	  - name: Generate browsable notes
+	    run: |
+	      nvim --headless --noplugin -l mdnotes.nvim/scripts/browse_notes_on_repo.lua .,.
+
+	  - name: Cleanup
+	    run: |
+	      rm -r mdnotes.nvim
+
+	  - name: Push to browse branch
+	    run: |
+	      git config user.name "github-actions[bot]"
+	      git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+	      git checkout --orphan browse
+	      git add -A
+	      git commit -m "Deploy to browse branch"
+	      git push --force origin browse
+<
+
 vim:tw=78:ts=8:expandtab:noet:ft=help:norl:

@@ -95,4 +95,5 @@ All the features of `mdnotes` and their associated commands are listed and categ
 - Insert mode completion of file fragments in links with `<C-R><C-M>` if the default keymaps are enabled.
 - Supports pickers that override `:h vim.ui.select()`, see `:h mdnotes-pickers`. Currently supports mini.pick, snacks.picker, telescope, and fzf-lua.
 - Exposes most internal functions to provide an API as to allow an extensible note-taking experience. See `:h mdnotes-api` for function documentation and `:h mdnotes-api-examples` for example usage.
+- Use mdnotes with a CI workflow to leverage Neovim's treesitter integration to modify your notes on push. See `:h mdnotes-ci`.
 
