@@ -173,7 +173,7 @@ vim.keymap.set("i", "<C-x><C-f>", "<cmd>set isfname-=[,]<CR><C-x><C-f><cmd>set i
 })
 ```
 
-### External Tools
+### 🧰 External Tools
 - Use [Quartz](https://quartz.jzhao.xyz/) and [GitHub actions](https://quartz.jzhao.xyz/github-action) for browsing your notes repository online
 - Render Markdown on the CLI with pizzazz using [glow](https://github.com/charmbracelet/glow)
 
