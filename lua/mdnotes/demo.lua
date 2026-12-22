@@ -63,8 +63,16 @@ function M.run()
 
     local esc = vim.api.nvim_replace_termcodes("<ESC>", true, false, true)
     local ctrl_u = vim.api.nvim_replace_termcodes("<C-U>", true, false, true)
+    local ctrl_r = vim.api.nvim_replace_termcodes("<C-R>", true, false, true)
+    local ctrl_m = vim.api.nvim_replace_termcodes("<C-m>", true, false, true)
+    local ctrl_n = vim.api.nvim_replace_termcodes("<C-n>", true, false, true)
+    local ctrl_y = vim.api.nvim_replace_termcodes("<C-y>", true, false, true)
 
     local best_fit_check = Mdn.config.autocmds.table_best_fit
+
+    -- BUG: Treesitter does not work very well in demo
+    local parser = Mdn.config.parser
+    Mdn.config.parser = "patterns"
 
     run_demo({
         {
@@ -87,6 +95,8 @@ function M.run()
                     "- Strikethrough",
                     "- Autolinks https://neovim.io/",
                     "- Inline code",
+                    "- Inline math",
+                    "- Block quote",
                 })
                 vim.api.nvim_feedkeys("i" .. esc, "n", false)
             end,
@@ -141,6 +151,31 @@ function M.run()
         },
         {
             action = function()
+                vim.fn.cursor(11, 3)
+                vim.api.nvim_feedkeys("v$", "n", false)
+            end,
+            delay = 1000,
+        },
+        {
+            action = function()
+                vim.api.nvim_feedkeys(":Mdn formatting inline_math_toggle\n", "n", false)
+            end,
+            delay = 1000,
+        },
+        {
+            action = function()
+                vim.fn.cursor(12, 3)
+            end,
+            delay = 1000,
+        },
+        {
+            action = function()
+                vim.api.nvim_feedkeys(":Mdn formatting block_quote_toggle\n", "n", false)
+            end,
+            delay = 1000,
+        },
+        {
+            action = function()
                 vim.api.nvim_buf_set_lines(demo_buf, 0, -1, false, {
                     "# Mdnotes Demo",
                     "Progress: 1/8 (Press <ESC> to stop demo)",
@@ -150,6 +185,9 @@ function M.run()
                     "int main(int argc, char **argv) {",
                     '    printf("Hello Neovimmer")',
                     "}",
+                    "",
+                    "Toggle fenced math blocks:",
+                    "2 + 2 = 5",
                 })
                 vim.api.nvim_feedkeys("i" .. esc, "n", false)
             end,
@@ -171,6 +209,24 @@ function M.run()
         {
             action = function()
                 vim.api.nvim_feedkeys(":Mdn formatting fenced_code_block_toggle\n", "n", false)
+            end,
+            delay = 1000,
+        },
+        {
+            action = function()
+                vim.fn.cursor(11, 1)
+            end,
+            delay = 1000,
+        },
+        {
+            action = function()
+                vim.api.nvim_feedkeys(":Mdn formatting fenced_math_block_toggle\n", "n", false)
+            end,
+            delay = 1000,
+        },
+        {
+            action = function()
+                vim.api.nvim_feedkeys(":Mdn formatting fenced_math_block_toggle\n", "n", false)
             end,
             delay = 1000,
         },
@@ -252,6 +308,7 @@ function M.run()
                     "- Rename [link](https://neovim.io/)",
                     "- Relink [link](https://neovim.io/)",
                     "- Normalize [path](a/../path/to/../normalize#Fragment to normalize)",
+                    "- Insert mode fragment completion inline link [link.md](link.md)",
                 })
                 vim.api.nvim_feedkeys("i" .. esc, "n", false)
             end,
@@ -271,7 +328,7 @@ function M.run()
         },
         {
             action = function()
-                require('mdnotes.history').go_back()
+                vim.cmd.buffer(demo_buf)
             end,
             delay = 1000,
         },
@@ -359,6 +416,24 @@ function M.run()
             end,
             delay = 1000,
         },
+        {
+            action = function()
+                vim.fn.cursor(10, 65)
+            end,
+            delay = 1000,
+        },
+        {
+            action = function()
+                vim.api.nvim_feedkeys("i" .. ctrl_r .. ctrl_m, "i", false)
+            end,
+            delay = 1000,
+        },
+        {
+            action = function()
+                vim.api.nvim_feedkeys(ctrl_n .. ctrl_y .. esc, "i", false)
+            end,
+            delay = 1000,
+        },
         -- Inline Link Demo End
         -- WikiLink Demo Start
         {
@@ -374,6 +449,8 @@ function M.run()
                     "- Find references to WikiLink",
                     "- Rename references to WikiLink",
                     "- Undo the rename",
+                    "- Convert to WikiLink to inline link",
+                    "- Insert mode fragment completion WikiLink",
                 })
                 vim.api.nvim_feedkeys("i" .. esc, "n", false)
             end,
@@ -408,7 +485,7 @@ function M.run()
         {
             action = function()
                 local buf = vim.api.nvim_get_current_buf()
-                require('mdnotes.history').go_back()
+                vim.cmd.buffer(demo_buf)
                 vim.cmd("bw! " .. buf)
             end,
             delay = 1000,
@@ -434,6 +511,12 @@ function M.run()
         {
             action = function()
                 vim.api.nvim_feedkeys("y\n", "n", false)
+            end,
+            delay = 1000,
+        },
+        {
+            action = function()
+                -- delay
             end,
             delay = 1000,
         },
@@ -488,6 +571,12 @@ function M.run()
         },
         {
             action = function()
+                -- delay
+            end,
+            delay = 1000,
+        },
+        {
+            action = function()
                 vim.api.nvim_feedkeys("\n", "n", false)
             end,
             delay = 1000,
@@ -514,6 +603,36 @@ function M.run()
         {
             action = function()
                 vim.api.nvim_feedkeys(":Mdn wikilink undo_rename\n", "n", false)
+            end,
+            delay = 1000,
+        },
+        {
+            action = function()
+                vim.fn.cursor(11, 14)
+            end,
+            delay = 1000,
+        },
+        {
+            action = function()
+                vim.api.nvim_feedkeys(":Mdn wikilink convert_to_inline\n", "n", false)
+            end,
+            delay = 1000,
+        },
+        {
+            action = function()
+                vim.fn.cursor(12, 45)
+            end,
+            delay = 1000,
+        },
+        {
+            action = function()
+                vim.api.nvim_feedkeys("i" .. ctrl_r .. ctrl_m, "i", false)
+            end,
+            delay = 1000,
+        },
+        {
+            action = function()
+                vim.api.nvim_feedkeys(ctrl_n .. ctrl_y .. esc, "i", false)
             end,
             delay = 1000,
         },
@@ -557,7 +676,13 @@ function M.run()
         {
             action = function()
                 vim.api.nvim_feedkeys("i" .. esc, "n", false)
-                vim.api.nvim_feedkeys(":Mdn table populate\n", "n", false)
+                vim.api.nvim_feedkeys(":Mdn table populate", "n", false)
+            end,
+            delay = 1000,
+        },
+        {
+            action = function()
+                vim.api.nvim_feedkeys("\n", "n", false)
             end,
             delay = 1000,
         },
@@ -735,13 +860,13 @@ function M.run()
                     "Progress: 5/8 (Press <ESC> to stop demo)",
                     "",
                     "## Reference links",
-                    "- Open [link.md][]",
-                    "- Delete [link.md][]",
+                    "- Open [link.md]",
+                    "- Delete [link.md]",
                     "- Insert new link",
                     "- Insert labels",
-                    "- Update [link][]",
+                    "- Update [link]",
                     "- Cleanup unused",
-                    "- Convert from inline links [convert](https://neovim.io/)",
+                    "- Convert to inline link [link]",
                     "",
                     "[link.md]: link.md#fragment",
                     "[unused]: this is unused"
@@ -765,7 +890,7 @@ function M.run()
         },
         {
             action = function()
-                require('mdnotes.history').go_back()
+                vim.cmd.buffer(demo_buf)
             end,
             delay = 1000,
         },
@@ -858,13 +983,13 @@ function M.run()
         },
         {
             action = function()
-                vim.fn.cursor(11, 29)
+                vim.fn.cursor(11, 26)
             end,
             delay = 1000,
         },
         {
             action = function()
-                vim.api.nvim_feedkeys(":Mdn reference_link convert_from_inline\n", "n", false)
+                vim.api.nvim_feedkeys(":Mdn reference_link convert_to_inline\n", "n", false)
             end,
             delay = 1000,
         },
@@ -1112,6 +1237,7 @@ function M.run()
         {
             action = function()
                 stop_demo()
+                Mdn.config.parser = parser
             end,
             delay = 1,
         },
