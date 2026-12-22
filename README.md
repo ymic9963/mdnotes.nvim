@@ -6,9 +6,10 @@
 **Simple, improved, and extensible Markdown note taking.**
 
 ---
-https://github.com/user-attachments/assets/3748c650-c281-4685-aa0f-81db29959310
 
-*The above demo can be executed using `:Mdn misc run_demo` but it does not showcase all mdnotes.nvim features*
+https://github.com/user-attachments/assets/d99af2f1-ce67-4039-a1e4-f3102fb81772
+
+*The above demo can be executed by starting Neovim and executing `:Mdn misc run_demo` but it does not showcase all mdnotes.nvim features*
 
 ---
 
